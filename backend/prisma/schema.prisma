@@ -1,0 +1,142 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PortfolioProject {
+  id           String   @id @default(uuid())
+  slug         String   @unique
+  title        String
+  category     String
+  overview     String
+  problem      String
+  solution     String
+  technologies String // Comma separated list of tech
+  gallery      String // JSON string array of image URLs
+  results      String
+  featured     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
+model Service {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  title       String
+  description String
+  category    String // e.g. "Web Development", "Mobile & SaaS", "Backend & APIs"
+  icon        String // Lucide icon identifier
+  details     String // JSON string list of details
+  createdAt   DateTime @default(now())
+}
+
+model Blog {
+  id         String   @id @default(uuid())
+  slug       String   @unique
+  title      String
+  content    String
+  excerpt    String
+  coverImage String
+  category   String
+  readTime   String
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+model Career {
+  id           String   @id @default(uuid())
+  title        String
+  department   String
+  location     String
+  type         String // Full-time, Contract, etc.
+  description  String
+  requirements String // JSON list of requirements
+  salaryRange  String
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  applications JobApplication[]
+}
+
+model JobApplication {
+  id          String   @id @default(uuid())
+  careerId    String
+  name        String
+  email       String
+  phone       String
+  coverLetter String
+  resumeUrl   String
+  createdAt   DateTime @default(now())
+  career      Career   @relation(fields: [careerId], references: [id], onDelete: Cascade)
+}
+
+model FAQ {
+  id        String   @id @default(uuid())
+  question  String
+  answer    String
+  category  String
+  createdAt DateTime @default(now())
+}
+
+model ContactRequest {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String
+  company   String
+  message   String
+  service   String
+  budget    String
+  status    String   @default("PENDING") // PENDING, CONTACTED, RESOLVED
+  createdAt DateTime @default(now())
+}
+
+model Testimonial {
+  id        String   @id @default(uuid())
+  name      String
+  role      String
+  company   String
+  text      String
+  avatar    String
+  rating    Int      @default(5)
+  createdAt DateTime @default(now())
+}
+
+model Team {
+  id        String   @id @default(uuid())
+  name      String
+  role      String
+  image     String
+  linkedin  String
+  createdAt DateTime @default(now())
+}
+
+model PricingPackage {
+  id        String   @id @default(uuid())
+  name      String // Starter, Professional, Enterprise
+  price     String
+  billing   String // Monthly, Yearly, One-time
+  features  String // JSON list of features
+  popular   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AnalyticsMetric {
+  id         String   @id @default(uuid())
+  date       DateTime @default(now())
+  visitors   Int      @default(0)
+  views      Int      @default(0)
+  bounceRate Float    @default(0.0)
+  sessions   Int      @default(0)
+}
