@@ -71,10 +71,14 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
 });
 
 // Start Server
-app.listen(PORT, () => {
-  console.log(`========================================`);
-  console.log(` AP Technologies API is active!`);
-  console.log(` Port: ${PORT}`);
-  console.log(` Environment: ${process.env.NODE_ENV}`);
-  console.log(`========================================`);
-});
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`========================================`);
+    console.log(` AP Technologies API is active!`);
+    console.log(` Port: ${PORT}`);
+    console.log(` Environment: ${process.env.NODE_ENV}`);
+    console.log(`========================================`);
+  });
+}
+
+export default app;
