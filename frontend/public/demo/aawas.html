@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Aawas Design Consultant | 3D Luxury Elevation & Architecture Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #08090c; color: #f1f5f9; }
+    .font-serif-luxury { font-family: 'Cinzel', serif; }
+    .glass-dark { background: rgba(15, 18, 25, 0.82); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .glass-gold { background: rgba(26, 21, 14, 0.8); backdrop-filter: blur(16px); border: 1px solid rgba(234, 179, 8, 0.25); }
+    .gold-glow { box-shadow: 0 0 35px rgba(234, 179, 8, 0.18); }
+    .gold-text-glow { text-shadow: 0 0 16px rgba(234, 179, 8, 0.5); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#07080b] text-slate-100 flex flex-col items-center selection:bg-amber-500 selection:text-black">
+
+  <!-- TOP PROTOTYPE BAR -->
+  <header class="w-full bg-[#0d0f15]/95 border-b border-amber-500/20 px-4 py-2.5 flex items-center justify-between text-xs sticky top-0 z-50 backdrop-blur-md">
+    <div class="flex items-center space-x-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+      <span class="font-bold text-amber-400 uppercase tracking-wider text-[11px]">AP Technologies Prototype</span>
+      <span class="hidden sm:inline text-slate-400">| Custom Architectural Web App for <strong>@aawasdesign.studio</strong></span>
+    </div>
+    <div class="flex items-center space-x-2.5">
+      <span class="bg-amber-500/10 text-amber-300 border border-amber-500/30 px-2.5 py-0.5 rounded-full text-[11px] font-medium hidden md:inline">
+        Meta Verified Partner Ready
+      </span>
+      <a href="https://ap-technologies-one.vercel.app" target="_blank" class="bg-amber-500 hover:bg-amber-400 text-black font-semibold px-3 py-1 rounded-md transition text-[11px] shadow-sm">
+        AP Technologies
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main class="w-full max-w-5xl px-4 py-6 md:py-10 flex flex-col gap-10">
+
+    <!-- HERO HEADER -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/5 pb-8">
+      <div>
+        <!-- Profile Tag -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-3">
+          <svg class="w-3.5 h-3.5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          <span>@aawasdesign.studio &bull; Meta Verified Studio</span>
+        </div>
+        <h1 class="text-3xl md:text-5xl font-serif-luxury font-bold text-white tracking-tight leading-tight">
+          AAWAS DESIGN <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-500">CONSULTANT</span>
+        </h1>
+        <p class="text-sm md:text-base text-slate-400 mt-2 max-w-2xl font-light">
+          🏡 Transforming Dreams Into Luxury Homes &bull; Modern &bull; Classic &bull; Royal Elevations &bull; 2D Vastu Planning
+        </p>
+      </div>
+
+      <!-- Quick Trust Counters -->
+      <div class="grid grid-cols-3 gap-2.5 text-center text-xs">
+        <div class="glass-dark px-3 py-2.5 rounded-xl border border-white/5">
+          <div class="text-amber-400 font-bold text-base md:text-lg">104K+</div>
+          <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Community</div>
+        </div>
+        <div class="glass-dark px-3 py-2.5 rounded-xl border border-white/5">
+          <div class="text-white font-bold text-base md:text-lg">480+</div>
+          <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Projects Built</div>
+        </div>
+        <div class="glass-dark px-3 py-2.5 rounded-xl border border-white/5">
+          <div class="text-emerald-400 font-bold text-base md:text-lg">100%</div>
+          <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Vastu Certified</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 3D INTERACTIVE ARCHITECTURAL ELEVATION VIEWER -->
+    <section class="glass-dark rounded-3xl p-4 md:p-6 relative overflow-hidden border border-amber-500/20 gold-glow">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            <span class="font-mono text-xs uppercase tracking-wider text-amber-400 font-semibold">Interactive 3D Elevation Studio</span>
+          </div>
+          <h2 class="text-xl md:text-2xl font-serif-luxury font-bold text-white mt-1">
+            Bespoke Duplex Villa Elevation Preview
+          </h2>
+          <p class="text-xs text-slate-400">
+            Rotate in 360°, inspect cantilever balconies, and switch between Daytime sunlight and Night-time architectural LED glow.
+          </p>
+        </div>
+
+        <!-- Controls: Day/Night + Style Switchers -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Day/Night Toggle -->
+          <div class="glass-gold p-1 rounded-xl flex items-center text-xs font-medium">
+            <button id="btn-night" onclick="setLighting('night')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-black font-semibold transition flex items-center gap-1.5">
+              <span>🌙</span> Night Lighting
+            </button>
+            <button id="btn-day" onclick="setLighting('day')" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center gap-1.5">
+              <span>☀️</span> Day Sunlight
+            </button>
+          </div>
+
+          <!-- Style Preset Selector -->
+          <select id="style-select" onchange="changeStyle(this.value)" class="bg-[#121620] border border-amber-500/30 text-amber-300 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-amber-400">
+            <option value="modern">Style: Ultra Modern Travertine</option>
+            <option value="teak">Style: Warm Teak & Charcoal</option>
+            <option value="royal">Style: Royal Neo-Classical</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 3D Canvas Stage -->
+      <div class="relative w-full h-80 md:h-[420px] rounded-2xl bg-gradient-to-b from-[#0a0d14] to-[#050608] border border-white/5 overflow-hidden flex items-center justify-center cursor-grab active:cursor-grabbing">
+        
+        <!-- Live Badge Overlay -->
+        <div class="absolute top-4 left-4 z-10 flex items-center gap-2">
+          <span class="bg-black/70 backdrop-blur-md text-amber-300 text-[11px] font-mono px-3 py-1 rounded-lg border border-amber-500/30">
+            Plot: 30x50 ft &bull; G+2 Duplex Villa
+          </span>
+          <span class="bg-black/70 backdrop-blur-md text-slate-300 text-[11px] px-2.5 py-1 rounded-lg border border-white/10 hidden sm:inline">
+            👆 Drag to Rotate 360°
+          </span>
+        </div>
+
+        <div id="three-canvas-container" class="w-full h-full"></div>
+
+        <!-- Elevation Spec Card Floating -->
+        <div class="absolute bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-80 glass-dark p-3.5 rounded-xl border border-white/10 text-xs">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-amber-400 font-bold uppercase tracking-wider text-[10px]">Elevation Architecture</span>
+            <span class="bg-emerald-500/20 text-emerald-400 text-[10px] px-2 py-0.5 rounded-full font-medium">Ready For Construction</span>
+          </div>
+          <div class="text-slate-300 text-[11px] space-y-1">
+            <div class="flex justify-between"><span>Ceiling Height:</span><strong class="text-white">11.5 ft Grand</strong></div>
+            <div class="flex justify-between"><span>Balcony:</span><strong class="text-white">Cantilever Glass 6ft</strong></div>
+            <div class="flex justify-between"><span>Wall Cladding:</span><strong id="cladding-label" class="text-amber-300">Travertine Stone</strong></div>
+          </div>
+          <a href="https://wa.me/919179267018?text=Hello%20Aawas%20Design%20Consultant,%20I%20saw%20your%203D%20elevation%20demo%20and%20want%20this%20design%20for%20my%20plot!" target="_blank" class="mt-2.5 w-full bg-amber-500 hover:bg-amber-400 text-black font-bold py-2 rounded-lg text-center block transition text-xs">
+            💬 Inquire This Elevation on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INSTANT PLOT SIZE PORTFOLIO FILTER -->
+    <!-- DIRECTLY SOLVES THE 104K FOLLOWERS DM BOTTLENECK -->
+    <section class="flex flex-col gap-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs text-amber-400 font-semibold uppercase tracking-wider mb-1">
+            <span>📐</span> Instant Portfolio Filter
+          </div>
+          <h2 class="text-2xl md:text-3xl font-serif-luxury font-bold text-white">
+            Find Your Exact Plot Size & Elevation
+          </h2>
+          <p class="text-xs md:text-sm text-slate-400 max-w-xl">
+            Select your residential plot dimension below to view pre-engineered 2D floor plans, 3D front elevations, and Vastu orientations.
+          </p>
+        </div>
+
+        <div class="text-xs text-slate-400 bg-white/5 px-3 py-2 rounded-xl border border-white/5 self-start md:self-auto">
+          Need custom dimensions? <strong class="text-amber-400">+91 9179267018</strong>
+        </div>
+      </div>
+
+      <!-- Dimension Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+        <button onclick="filterPlot('all')" class="filter-btn active-pill px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-amber-500 text-black transition shadow-sm" data-size="all">
+          All Sizes (480+)
+        </button>
+        <button onclick="filterPlot('20x40')" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#121622] hover:bg-[#1a2133] text-slate-300 border border-white/5 transition" data-size="20x40">
+          🏡 20x40 Front (800 sq.ft)
+        </button>
+        <button onclick="filterPlot('20x50')" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#121622] hover:bg-[#1a2133] text-slate-300 border border-white/5 transition" data-size="20x50">
+          🏡 20x50 Front (1000 sq.ft)
+        </button>
+        <button onclick="filterPlot('25x50')" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#121622] hover:bg-[#1a2133] text-slate-300 border border-white/5 transition" data-size="25x50">
+          🏡 25x50 Front (1250 sq.ft)
+        </button>
+        <button onclick="filterPlot('30x50')" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#121622] hover:bg-[#1a2133] text-slate-300 border border-white/5 transition" data-size="30x50">
+          🏡 30x50 Front (1500 sq.ft)
+        </button>
+        <button onclick="filterPlot('30x60')" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#121622] hover:bg-[#1a2133] text-slate-300 border border-white/5 transition" data-size="30x60">
+          🏡 30x60 Front (1800 sq.ft)
+        </button>
+        <button onclick="filterPlot('15x40')" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#121622] hover:bg-[#1a2133] text-slate-300 border border-white/5 transition" data-size="15x40">
+          🏡 15x40 Front (600 sq.ft)
+        </button>
+        <button onclick="filterPlot('40x40')" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#121622] hover:bg-[#1a2133] text-slate-300 border border-white/5 transition" data-size="40x40">
+          🏡 40x40 Front (1600 sq.ft)
+        </button>
+      </div>
+
+      <!-- Plot Cards Grid -->
+      <div id="plot-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- Card 1: 20x40 -->
+        <div class="plot-card glass-dark rounded-2xl overflow-hidden border border-white/5 hover:border-amber-500/40 transition group" data-size="20x40">
+          <div class="relative h-48 bg-gradient-to-tr from-stone-900 to-slate-800 flex items-center justify-center p-4 overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:scale-105 transition duration-500" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#08090c] via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-amber-500 text-black text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">
+              20 x 40 Front
+            </span>
+            <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-emerald-400 text-[10px] font-semibold px-2 py-0.5 rounded border border-emerald-500/20">
+              East Facing Vastu
+            </span>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white">
+              <span class="font-bold">Modern Compact Villa</span>
+              <span class="text-amber-400 font-mono text-[11px]">800 Sq.Ft</span>
+            </div>
+          </div>
+          <div class="p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-2 text-[11px] text-slate-300">
+              <span class="bg-white/5 px-2 py-0.5 rounded">G+1 Duplex</span>
+              <span class="bg-white/5 px-2 py-0.5 rounded">3 BHK</span>
+              <span class="bg-white/5 px-2 py-0.5 rounded">Car Parking</span>
+            </div>
+            <p class="text-xs text-slate-400 line-clamp-2">
+              Clean vertical grooving, warm exterior louvers, glass railing balcony, and maximum natural ventilation.
+            </p>
+            <a href="https://wa.me/919179267018?text=Hello%20Aawas%20Design%20Consultant,%20I%20am%20interested%20in%20the%2020x40%20Modern%20Duplex%20plan%20and%20elevation!" target="_blank" class="w-full bg-[#161c28] hover:bg-amber-500 hover:text-black text-amber-300 font-semibold py-2 rounded-xl text-center text-xs border border-amber-500/20 transition flex items-center justify-center gap-1.5">
+              <span>💬</span> Inquire 20x40 Plan on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2: 25x50 -->
+        <div class="plot-card glass-dark rounded-2xl overflow-hidden border border-white/5 hover:border-amber-500/40 transition group" data-size="25x50">
+          <div class="relative h-48 bg-gradient-to-tr from-stone-900 to-slate-800 flex items-center justify-center p-4 overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:scale-105 transition duration-500" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#08090c] via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-amber-500 text-black text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">
+              25 x 50 Front
+            </span>
+            <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-emerald-400 text-[10px] font-semibold px-2 py-0.5 rounded border border-emerald-500/20">
+              North Facing
+            </span>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white">
+              <span class="font-bold">Luxury Double Height</span>
+              <span class="text-amber-400 font-mono text-[11px]">1250 Sq.Ft</span>
+            </div>
+          </div>
+          <div class="p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-2 text-[11px] text-slate-300">
+              <span class="bg-white/5 px-2 py-0.5 rounded">G+2 Grand</span>
+              <span class="bg-white/5 px-2 py-0.5 rounded">4 BHK Luxury</span>
+              <span class="bg-white/5 px-2 py-0.5 rounded">Terrace Garden</span>
+            </div>
+            <p class="text-xs text-slate-400 line-clamp-2">
+              Double-height architectural foyer, stone-textured facade with warm LED profile lights, and cantilever balcony.
+            </p>
+            <a href="https://wa.me/919179267018?text=Hello%20Aawas%20Design%20Consultant,%20I%20am%20interested%20in%20the%2025x50%20Luxury%20Double%20Height%20plan!" target="_blank" class="w-full bg-[#161c28] hover:bg-amber-500 hover:text-black text-amber-300 font-semibold py-2 rounded-xl text-center text-xs border border-amber-500/20 transition flex items-center justify-center gap-1.5">
+              <span>💬</span> Inquire 25x50 Plan on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3: 30x50 -->
+        <div class="plot-card glass-dark rounded-2xl overflow-hidden border border-white/5 hover:border-amber-500/40 transition group" data-size="30x50">
+          <div class="relative h-48 bg-gradient-to-tr from-stone-900 to-slate-800 flex items-center justify-center p-4 overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:scale-105 transition duration-500" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#08090c] via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-amber-500 text-black text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">
+              30 x 50 Front
+            </span>
+            <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-emerald-400 text-[10px] font-semibold px-2 py-0.5 rounded border border-emerald-500/20">
+              East Facing Vastu
+            </span>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white">
+              <span class="font-bold">Neo-Classical Royal Villa</span>
+              <span class="text-amber-400 font-mono text-[11px]">1500 Sq.Ft</span>
+            </div>
+          </div>
+          <div class="p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-2 text-[11px] text-slate-300">
+              <span class="bg-white/5 px-2 py-0.5 rounded">G+2 Royal</span>
+              <span class="bg-white/5 px-2 py-0.5 rounded">5 BHK Master</span>
+              <span class="bg-white/5 px-2 py-0.5 rounded">2 Car Parking</span>
+            </div>
+            <p class="text-xs text-slate-400 line-clamp-2">
+              Grand neoclassical arches, travertine columns, CNC jaali privacy panel, and ambient warm cove lighting.
+            </p>
+            <a href="https://wa.me/919179267018?text=Hello%20Aawas%20Design%20Consultant,%20I%20am%20interested%20in%20the%2030x50%20Neo-Classical%20Villa%20plan!" target="_blank" class="w-full bg-[#161c28] hover:bg-amber-500 hover:text-black text-amber-300 font-semibold py-2 rounded-xl text-center text-xs border border-amber-500/20 transition flex items-center justify-center gap-1.5">
+              <span>💬</span> Inquire 30x50 Plan on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 4: 20x50 -->
+        <div class="plot-card glass-dark rounded-2xl overflow-hidden border border-white/5 hover:border-amber-500/40 transition group" data-size="20x50">
+          <div class="relative h-48 bg-gradient-to-tr from-stone-900 to-slate-800 flex items-center justify-center p-4 overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:scale-105 transition duration-500" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#08090c] via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-amber-500 text-black text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">
+              20 x 50 Front
+            </span>
+            <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-emerald-400 text-[10px] font-semibold px-2 py-0.5 rounded border border-emerald-500/20">
+              North-East Corner
+            </span>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white">
+              <span class="font-bold">Contemporary Linear Villa</span>
+              <span class="text-amber-400 font-mono text-[11px]">1000 Sq.Ft</span>
+            </div>
+          </div>
+          <div class="p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-2 text-[11px] text-slate-300">
+              <span class="bg-white/5 px-2 py-0.5 rounded">G+1 Duplex</span>
+              <span class="bg-white/5 px-2 py-0.5 rounded">3 BHK + Pooja</span>
+              <span class="bg-white/5 px-2 py-0.5 rounded">Open Courtyard</span>
+            </div>
+            <p class="text-xs text-slate-400 line-clamp-2">
+              Central skylight court, dark charcoal border frame, teak wood ceiling soffit, and modern box elevation.
+            </p>
+            <a href="https://wa.me/919179267018?text=Hello%20Aawas%20Design%20Consultant,%20I%20am%20interested%20in%20the%2020x50%20Contemporary%20Linear%20plan!" target="_blank" class="w-full bg-[#161c28] hover:bg-amber-500 hover:text-black text-amber-300 font-semibold py-2 rounded-xl text-center text-xs border border-amber-500/20 transition flex items-center justify-center gap-1.5">
+              <span>💬</span> Inquire 20x50 Plan on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 5: 30x60 -->
+        <div class="plot-card glass-dark rounded-2xl overflow-hidden border border-white/5 hover:border-amber-500/40 transition group" data-size="30x60">
+          <div class="relative h-48 bg-gradient-to-tr from-stone-900 to-slate-800 flex items-center justify-center p-4 overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:scale-105 transition duration-500" style="background-image: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#08090c] via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-amber-500 text-black text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">
+              30 x 60 Front
+            </span>
+            <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-emerald-400 text-[10px] font-semibold px-2 py-0.5 rounded border border-emerald-500/20">
+              Grand Luxury
+            </span>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white">
+              <span class="font-bold">Estate Bungalow & Lawn</span>
+              <span class="text-amber-400 font-mono text-[11px]">1800 Sq.Ft</span>
+            </div>
+          </div>
+          <div class="p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-2 text-[11px] text-slate-300">
+              <span class="bg-white/5 px-2 py-0.5 rounded">G+2 Mansion</span>
+              <span class="bg-white/5 px-2 py-0.5 rounded">5 BHK + Home Theatre</span>
+              <span class="bg-white/5 px-2 py-0.5 rounded">Swimming Pool</span>
+            </div>
+            <p class="text-xs text-slate-400 line-clamp-2">
+              Expansive glass frontage, luxury marble cladding, double car porch, and landscaped private lawn.
+            </p>
+            <a href="https://wa.me/919179267018?text=Hello%20Aawas%20Design%20Consultant,%20I%20am%20interested%20in%20the%2030x60%20Estate%20Bungalow%20plan!" target="_blank" class="w-full bg-[#161c28] hover:bg-amber-500 hover:text-black text-amber-300 font-semibold py-2 rounded-xl text-center text-xs border border-amber-500/20 transition flex items-center justify-center gap-1.5">
+              <span>💬</span> Inquire 30x60 Plan on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 6: 15x40 -->
+        <div class="plot-card glass-dark rounded-2xl overflow-hidden border border-white/5 hover:border-amber-500/40 transition group" data-size="15x40">
+          <div class="relative h-48 bg-gradient-to-tr from-stone-900 to-slate-800 flex items-center justify-center p-4 overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:scale-105 transition duration-500" style="background-image: url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#08090c] via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-amber-500 text-black text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">
+              15 x 40 Front
+            </span>
+            <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-emerald-400 text-[10px] font-semibold px-2 py-0.5 rounded border border-emerald-500/20">
+              Smart Narrow Front
+            </span>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white">
+              <span class="font-bold">Smart Urban Row House</span>
+              <span class="text-amber-400 font-mono text-[11px]">600 Sq.Ft</span>
+            </div>
+          </div>
+          <div class="p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-2 text-[11px] text-slate-300">
+              <span class="bg-white/5 px-2 py-0.5 rounded">G+2 Vertical</span>
+              <span class="bg-white/5 px-2 py-0.5 rounded">3 BHK Master</span>
+              <span class="bg-white/5 px-2 py-0.5 rounded">Front Parking</span>
+            </div>
+            <p class="text-xs text-slate-400 line-clamp-2">
+              Maximizes narrow frontage with vertical wooden louvers, cantilever box bay window, and concealed stairs.
+            </p>
+            <a href="https://wa.me/919179267018?text=Hello%20Aawas%20Design%20Consultant,%20I%20am%20interested%20in%20the%2015x40%20Smart%20Urban%20plan!" target="_blank" class="w-full bg-[#161c28] hover:bg-amber-500 hover:text-black text-amber-300 font-semibold py-2 rounded-xl text-center text-xs border border-amber-500/20 transition flex items-center justify-center gap-1.5">
+              <span>💬</span> Inquire 15x40 Plan on WhatsApp
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: INSTANT PLOT SIZE & ARCHITECTURE ESTIMATOR -->
+    <section class="glass-dark rounded-3xl p-6 md:p-8 border border-white/10 relative overflow-hidden">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-1.5 text-xs text-amber-400 font-semibold uppercase tracking-wider mb-2">
+          <span>⚡</span> Instant Design Calculator
+        </div>
+        <h2 class="text-2xl md:text-3xl font-serif-luxury font-bold text-white">
+          Calculate Your Project Plan & Quotation
+        </h2>
+        <p class="text-xs md:text-sm text-slate-400 mt-1 font-light">
+          Enter your plot dimensions to calculate total built-up area and generate your customized architecture package.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mt-6 pt-6 border-t border-white/5">
+        <!-- Input Form -->
+        <div class="md:col-span-7 flex flex-col gap-4 text-xs">
+          <!-- Width & Length -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-slate-300 font-medium block mb-1">Plot Width (Front in Ft)</label>
+              <input type="number" id="calc-width" value="25" min="10" max="100" oninput="calculateEstimate()" class="w-full bg-[#11141c] border border-white/10 rounded-xl px-3 py-2.5 text-white font-mono focus:outline-none focus:border-amber-400">
+            </div>
+            <div>
+              <label class="text-slate-300 font-medium block mb-1">Plot Length (Depth in Ft)</label>
+              <input type="number" id="calc-length" value="50" min="15" max="200" oninput="calculateEstimate()" class="w-full bg-[#11141c] border border-white/10 rounded-xl px-3 py-2.5 text-white font-mono focus:outline-none focus:border-amber-400">
+            </div>
+          </div>
+
+          <!-- Floors -->
+          <div>
+            <label class="text-slate-300 font-medium block mb-1">Number of Floors</label>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" onclick="setFloor(1)" class="floor-btn bg-white/5 hover:bg-white/10 text-slate-300 py-2 rounded-xl text-center font-semibold transition" data-floor="1">Ground (G)</button>
+              <button type="button" onclick="setFloor(2)" class="floor-btn bg-amber-500 text-black py-2 rounded-xl text-center font-bold transition" data-floor="2">G + 1 Duplex</button>
+              <button type="button" onclick="setFloor(3)" class="floor-btn bg-white/5 hover:bg-white/10 text-slate-300 py-2 rounded-xl text-center font-semibold transition" data-floor="3">G + 2 Floor</button>
+              <button type="button" onclick="setFloor(4)" class="floor-btn bg-white/5 hover:bg-white/10 text-slate-300 py-2 rounded-xl text-center font-semibold transition" data-floor="4">G + 3 Triplex</button>
+            </div>
+          </div>
+
+          <!-- Service Scope -->
+          <div>
+            <label class="text-slate-300 font-medium block mb-1">Architecture Package Required</label>
+            <select id="calc-scope" onchange="calculateEstimate()" class="w-full bg-[#11141c] border border-white/10 rounded-xl px-3 py-2.5 text-amber-300 font-medium focus:outline-none focus:border-amber-400">
+              <option value="both">Complete Package: 2D Floor Plan + 3D Luxury Elevation</option>
+              <option value="elevation">3D Front Elevation Only (Day & Night 4K Renders)</option>
+              <option value="plan">2D Vastu Floor Plan & Working Drawings Only</option>
+              <option value="turnkey">Full Turnkey (2D Plan + 3D Elevation + Structural + Electrical)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Calculated Summary Box -->
+        <div class="md:col-span-5 glass-gold p-5 rounded-2xl flex flex-col justify-between text-xs border border-amber-500/30">
+          <div>
+            <div class="flex items-center justify-between border-b border-amber-500/20 pb-3">
+              <span class="text-slate-300 font-medium">Plot Area:</span>
+              <span id="res-plot-area" class="text-amber-400 font-mono font-bold text-sm">1,250 Sq.Ft</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-amber-500/10">
+              <span class="text-slate-400">Approx Built-up Area:</span>
+              <span id="res-built-area" class="text-white font-mono font-semibold">2,250 Sq.Ft (G+1)</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-amber-500/10">
+              <span class="text-slate-400">Estimated Delivery:</span>
+              <span class="text-emerald-400 font-semibold">3 – 5 Business Days</span>
+            </div>
+            <div class="py-2.5 text-[11px] text-slate-300 space-y-1">
+              <div class="flex items-center gap-1.5 text-amber-300">
+                <span>✓</span> 100% Vastu Compliant Layout
+              </div>
+              <div class="flex items-center gap-1.5 text-amber-300">
+                <span>✓</span> High-Res 4K Architectural 3D Renders
+              </div>
+              <div class="flex items-center gap-1.5 text-amber-300">
+                <span>✓</span> Mason-Ready Working Column & Beam Grid
+              </div>
+            </div>
+          </div>
+
+          <a id="calc-whatsapp-btn" href="https://wa.me/919179267018?text=Hello%20Aawas%20Design%20Consultant,%20my%20plot%20size%20is%2025x50%20ft%20(1250%20sq.ft),%20G+1%20Duplex.%20Please%20share%20quotation%20and%20design%20details!" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 text-black font-bold py-3 rounded-xl text-center block transition text-xs shadow-lg shadow-amber-500/20 mt-4">
+            🚀 Send Plot Details to WhatsApp (+91 9179267018)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WHY AAWAS DESIGN CONSULTANT NEEDS THIS WEB PLATFORM -->
+    <section class="glass-dark rounded-3xl p-6 md:p-8 border border-white/5">
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <span class="text-amber-400 font-mono text-xs uppercase tracking-wider font-semibold">Scale Your 104K Follower Studio</span>
+        <h2 class="text-2xl md:text-3xl font-serif-luxury font-bold text-white mt-1">
+          From Instagram DM Overload to Automated Client Bookings
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+        <div class="bg-[#10131b] p-5 rounded-2xl border border-white/5 flex flex-col gap-2">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-sm">
+            01
+          </div>
+          <h3 class="font-bold text-white text-sm">No More Manual "Plot Size" DMs</h3>
+          <p class="text-slate-400 leading-relaxed">
+            Your 104K followers can instantly browse designs by their exact plot dimension (`20x40`, `25x50`, `30x50`) instead of typing back-and-forth in DMs.
+          </p>
+        </div>
+
+        <div class="bg-[#10131b] p-5 rounded-2xl border border-white/5 flex flex-col gap-2">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-sm">
+            02
+          </div>
+          <h3 class="font-bold text-white text-sm">Interactive 3D Elevation Edge</h3>
+          <p class="text-slate-400 leading-relaxed">
+            Stand out completely from ordinary CAD draftsmen. Let homeowners rotate their future home in 3D 360° and toggle day/night lighting.
+          </p>
+        </div>
+
+        <div class="bg-[#10131b] p-5 rounded-2xl border border-white/5 flex flex-col gap-2">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-sm">
+            03
+          </div>
+          <h3 class="font-bold text-white text-sm">High-Ticket Vastu Inquiries</h3>
+          <p class="text-slate-400 leading-relaxed">
+            Automated lead qualification delivers serious plot owners ready to pay consulting fees straight into your WhatsApp (`+91 9179267018`).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 pt-8 pb-12 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white">AAWAS DESIGN CONSULTANT</span>
+        <span>&bull;</span>
+        <span>Contact: +91 9179267018</span>
+      </div>
+      <div>
+        Interactive Prototype built with precision by <a href="https://ap-technologies-one.vercel.app" class="text-amber-400 font-semibold hover:underline">AP Technologies</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- THREE.JS ARCHITECTURAL VILLA SCRIPT -->
+  <script>
+    let scene, camera, renderer, villaGroup, groundMesh;
+    let dirLight, ambientLight, pointLights = [];
+    let isNight = true;
+    let selectedFloorCount = 2;
+
+    const container = document.getElementById('three-canvas-container');
+
+    function initThree() {
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x07080d);
+      scene.fog = new THREE.FogExp2(0x07080d, 0.035);
+
+      camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+      camera.position.set(12, 9, 14);
+      camera.lookAt(0, 2.5, 0);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.appendChild(renderer.domElement);
+
+      // LIGHTING
+      ambientLight = new THREE.AmbientLight(0x222633, 1.2);
+      scene.add(ambientLight);
+
+      dirLight = new THREE.DirectionalLight(0xfff3db, 1.8);
+      dirLight.position.set(15, 20, 15);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 1024;
+      dirLight.shadow.mapSize.height = 1024;
+      scene.add(dirLight);
+
+      // Point Lights (Warm Architectural Facade Glow)
+      const p1 = new THREE.PointLight(0xffaa33, 2.8, 12);
+      p1.position.set(0, 3, 4.5);
+      scene.add(p1);
+      pointLights.push(p1);
+
+      const p2 = new THREE.PointLight(0xffaa33, 2.2, 10);
+      p2.position.set(-3, 6, 4.2);
+      scene.add(p2);
+      pointLights.push(p2);
+
+      const p3 = new THREE.PointLight(0xffaa33, 2.2, 10);
+      p3.position.set(3, 6, 4.2);
+      scene.add(p3);
+      pointLights.push(p3);
+
+      // BUILD 3D VILLA GEOMETRY
+      buildVilla();
+
+      // INTERACTION
+      setupInteraction();
+
+      // RENDER LOOP
+      animate();
+    }
+
+    function buildVilla(style = 'modern') {
+      if (villaGroup) scene.remove(villaGroup);
+      villaGroup = new THREE.Group();
+
+      // Materials based on style
+      let wallColor = 0xe2e8f0; // Travertine
+      let woodColor = 0x8a532b; // Teak
+      let darkAccent = 0x1e293b; // Charcoal
+      let glassColor = 0x38bdf8; // Balcony glass
+
+      if (style === 'teak') {
+        wallColor = 0xd5cbb7;
+        woodColor = 0x6e3b18;
+        darkAccent = 0x0f172a;
+      } else if (style === 'royal') {
+        wallColor = 0xf5f0e6;
+        woodColor = 0xb45309;
+        darkAccent = 0x475569;
+      }
+
+      const stoneMat = new THREE.MeshStandardMaterial({ color: wallColor, roughness: 0.35, metalness: 0.1 });
+      const woodMat = new THREE.MeshStandardMaterial({ color: woodColor, roughness: 0.5, metalness: 0.05 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: darkAccent, roughness: 0.4, metalness: 0.2 });
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: glassColor,
+        transmission: 0.75,
+        opacity: 0.85,
+        transparent: true,
+        roughness: 0.1,
+        ior: 1.5
+      });
+      const warmInteriorMat = new THREE.MeshBasicMaterial({ color: 0xffdd88 });
+
+      // Ground Lawn & Stone Plinth
+      const plinthGeo = new THREE.BoxGeometry(14, 0.4, 12);
+      const plinthMesh = new THREE.Mesh(plinthGeo, darkMat);
+      plinthMesh.position.y = -0.2;
+      plinthMesh.receiveShadow = true;
+      villaGroup.add(plinthMesh);
+
+      // Ground Floor Main Living Box
+      const gfGeo = new THREE.BoxGeometry(8, 3.2, 7);
+      const gfMesh = new THREE.Mesh(gfGeo, stoneMat);
+      gfMesh.position.set(0, 1.6, 0);
+      gfMesh.castShadow = true;
+      gfMesh.receiveShadow = true;
+      villaGroup.add(gfMesh);
+
+      // Entrance Porch & Grand Doorway
+      const porchGeo = new THREE.BoxGeometry(3.6, 0.2, 2.5);
+      const porchMesh = new THREE.Mesh(porchGeo, darkMat);
+      porchMesh.position.set(0, 3.3, 4.2);
+      porchMesh.castShadow = true;
+      villaGroup.add(porchMesh);
+
+      const doorGeo = new THREE.BoxGeometry(2, 2.8, 0.2);
+      const doorMesh = new THREE.Mesh(doorGeo, woodMat);
+      doorMesh.position.set(0, 1.4, 3.55);
+      villaGroup.add(doorMesh);
+
+      // First Floor Cantilever Modern Box
+      const ffGeo = new THREE.BoxGeometry(8.6, 3.4, 7.8);
+      const ffMesh = new THREE.Mesh(ffGeo, stoneMat);
+      ffMesh.position.set(-0.3, 4.9, 0.4);
+      ffMesh.castShadow = true;
+      ffMesh.receiveShadow = true;
+      villaGroup.add(ffMesh);
+
+      // Cantilever Balcony
+      const balconyGeo = new THREE.BoxGeometry(5.5, 0.25, 2.2);
+      const balconyMesh = new THREE.Mesh(balconyGeo, darkMat);
+      balconyMesh.position.set(-0.5, 3.25, 4.8);
+      balconyMesh.castShadow = true;
+      villaGroup.add(balconyMesh);
+
+      // Glass Balustrade
+      const glassRailingGeo = new THREE.BoxGeometry(5.4, 1.1, 0.1);
+      const glassRailing = new THREE.Mesh(glassRailingGeo, glassMat);
+      glassRailing.position.set(-0.5, 3.9, 5.85);
+      villaGroup.add(glassRailing);
+
+      // First Floor Picture Window (Warm Glow)
+      const winGeo = new THREE.BoxGeometry(4.8, 2.4, 0.2);
+      const winMesh = new THREE.Mesh(winGeo, warmInteriorMat);
+      winMesh.position.set(-0.5, 5.0, 4.25);
+      villaGroup.add(winMesh);
+
+      // Vertical Wooden Louvers / Aesthetic Slats
+      for (let i = 0; i < 9; i++) {
+        const louverGeo = new THREE.BoxGeometry(0.12, 3.4, 0.35);
+        const louverMesh = new THREE.Mesh(louverGeo, woodMat);
+        louverMesh.position.set(2.4 + (i * 0.22), 4.9, 4.3);
+        louverMesh.castShadow = true;
+        villaGroup.add(louverMesh);
+      }
+
+      // Second Floor / Terrace Parapet
+      const roofParapetGeo = new THREE.BoxGeometry(8.8, 0.8, 8.0);
+      const roofParapet = new THREE.Mesh(roofParapetGeo, darkMat);
+      roofParapet.position.set(-0.3, 6.8, 0.4);
+      roofParapet.castShadow = true;
+      villaGroup.add(roofParapet);
+
+      // Classical Pillars if Royal style
+      if (style === 'royal') {
+        const pillarGeo = new THREE.CylinderGeometry(0.28, 0.32, 3.2, 16);
+        const pL = new THREE.Mesh(pillarGeo, stoneMat);
+        pL.position.set(-1.6, 1.6, 4.5);
+        pL.castShadow = true;
+        villaGroup.add(pL);
+
+        const pR = new THREE.Mesh(pillarGeo, stoneMat);
+        pR.position.set(1.6, 1.6, 4.5);
+        pR.castShadow = true;
+        villaGroup.add(pR);
+      }
+
+      scene.add(villaGroup);
+    }
+
+    function setLighting(mode) {
+      const btnNight = document.getElementById('btn-night');
+      const btnDay = document.getElementById('btn-day');
+
+      if (mode === 'night') {
+        isNight = true;
+        scene.background = new THREE.Color(0x07080d);
+        scene.fog.color = new THREE.Color(0x07080d);
+        ambientLight.intensity = 0.8;
+        ambientLight.color = new THREE.Color(0x1a2133);
+        dirLight.intensity = 0.5;
+        dirLight.color = new THREE.Color(0x60a5fa);
+        pointLights.forEach(p => p.intensity = 3.2);
+
+        btnNight.className = "px-3 py-1.5 rounded-lg bg-amber-500 text-black font-semibold transition flex items-center gap-1.5";
+        btnDay.className = "px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center gap-1.5";
+      } else {
+        isNight = false;
+        scene.background = new THREE.Color(0x1a2233);
+        scene.fog.color = new THREE.Color(0x1a2233);
+        ambientLight.intensity = 1.8;
+        ambientLight.color = new THREE.Color(0xffffff);
+        dirLight.intensity = 2.4;
+        dirLight.color = new THREE.Color(0xfffaed);
+        pointLights.forEach(p => p.intensity = 0.4);
+
+        btnDay.className = "px-3 py-1.5 rounded-lg bg-amber-500 text-black font-semibold transition flex items-center gap-1.5";
+        btnNight.className = "px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center gap-1.5";
+      }
+    }
+
+    function changeStyle(style) {
+      buildVilla(style);
+      const label = document.getElementById('cladding-label');
+      if (style === 'modern') label.innerText = 'Travertine Stone';
+      else if (style === 'teak') label.innerText = 'Teak Wood & Charcoal Slate';
+      else if (style === 'royal') label.innerText = 'Beige Limestone & Classical Arches';
+    }
+
+    // INTERACTION ROTATION
+    let isDragging = false;
+    let prevMouseX = 0;
+    let prevMouseY = 0;
+
+    function setupInteraction() {
+      container.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        prevMouseX = e.clientX;
+        prevMouseY = e.clientY;
+      });
+
+      window.addEventListener('mouseup', () => isDragging = false);
+
+      container.addEventListener('mousemove', (e) => {
+        if (!isDragging || !villaGroup) return;
+        const deltaX = e.clientX - prevMouseX;
+        const deltaY = e.clientY - prevMouseY;
+        villaGroup.rotation.y += deltaX * 0.008;
+        prevMouseX = e.clientX;
+        prevMouseY = e.clientY;
+      });
+
+      // Touch
+      container.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          isDragging = true;
+          prevMouseX = e.touches[0].clientX;
+          prevMouseY = e.touches[0].clientY;
+        }
+      });
+
+      window.addEventListener('touchend', () => isDragging = false);
+
+      container.addEventListener('touchmove', (e) => {
+        if (!isDragging || !villaGroup || e.touches.length !== 1) return;
+        const deltaX = e.touches[0].clientX - prevMouseX;
+        villaGroup.rotation.y += deltaX * 0.01;
+        prevMouseX = e.touches[0].clientX;
+      });
+
+      window.addEventListener('resize', onWindowResize);
+    }
+
+    function onWindowResize() {
+      if (!container || !renderer || !camera) return;
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (villaGroup && !isDragging) {
+        villaGroup.rotation.y += 0.0025; // Gentle subtle idle rotation
+      }
+      renderer.render(scene, camera);
+    }
+
+    // SECTION 2: PLOT FILTER LOGIC
+    function filterPlot(size) {
+      const cards = document.querySelectorAll('.plot-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach(btn => {
+        if (btn.getAttribute('data-size') === size) {
+          btn.className = "filter-btn px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-amber-500 text-black transition shadow-sm";
+        } else {
+          btn.className = "filter-btn px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#121622] hover:bg-[#1a2133] text-slate-300 border border-white/5 transition";
+        }
+      });
+
+      cards.forEach(card => {
+        if (size === 'all' || card.getAttribute('data-size') === size) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // SECTION 3: ESTIMATOR LOGIC
+    function setFloor(floor) {
+      selectedFloorCount = floor;
+      const buttons = document.querySelectorAll('.floor-btn');
+      buttons.forEach(btn => {
+        if (parseInt(btn.getAttribute('data-floor')) === floor) {
+          btn.className = "floor-btn bg-amber-500 text-black py-2 rounded-xl text-center font-bold transition";
+        } else {
+          btn.className = "floor-btn bg-white/5 hover:bg-white/10 text-slate-300 py-2 rounded-xl text-center font-semibold transition";
+        }
+      });
+      calculateEstimate();
+    }
+
+    function calculateEstimate() {
+      const width = parseFloat(document.getElementById('calc-width').value) || 25;
+      const length = parseFloat(document.getElementById('calc-length').value) || 50;
+      const scope = document.getElementById('calc-scope').value;
+
+      const plotArea = Math.round(width * length);
+      let floorMultiplier = 1;
+      let floorLabel = "Ground Floor (G)";
+
+      if (selectedFloorCount === 2) { floorMultiplier = 1.8; floorLabel = "G+1 Duplex"; }
+      else if (selectedFloorCount === 3) { floorMultiplier = 2.6; floorLabel = "G+2"; }
+      else if (selectedFloorCount === 4) { floorMultiplier = 3.4; floorLabel = "G+3"; }
+
+      const builtArea = Math.round(plotArea * floorMultiplier);
+
+      document.getElementById('res-plot-area').innerText = `${plotArea.toLocaleString()} Sq.Ft`;
+      document.getElementById('res-built-area').innerText = `${builtArea.toLocaleString()} Sq.Ft (${floorLabel})`;
+
+      const scopeTextMap = {
+        'both': '2D Floor Plan + 3D Luxury Elevation',
+        'elevation': '3D Front Elevation Only',
+        'plan': '2D Vastu Floor Plan Only',
+        'turnkey': 'Complete Turnkey Architectural Package'
+      };
+
+      const msg = `Hello Aawas Design Consultant, my plot size is ${width}x${length} ft (${plotArea} sq.ft), ${floorLabel}, and I need ${scopeTextMap[scope]}. Please share pricing quotation and design process!`;
+      const waUrl = `https://wa.me/919179267018?text=${encodeURIComponent(msg)}`;
+      document.getElementById('calc-whatsapp-btn').href = waUrl;
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initThree();
+      calculateEstimate();
+    });
+  </script>
+</body>
+</html>
