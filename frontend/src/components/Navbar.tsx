@@ -11,20 +11,25 @@ interface ServiceItem {
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [hiddenNav, setHiddenNav] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
+    let lastScrollY = window.scrollY;
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
+      const currentY = window.scrollY;
+      setScrolled(currentY > 20);
+      if (currentY > 140 && currentY > lastScrollY + 6) {
+        setHiddenNav(true);
+      } else if (currentY < lastScrollY - 4 || currentY <= 140) {
+        setHiddenNav(false);
       }
+      lastScrollY = currentY;
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -75,8 +80,12 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        hiddenNav && !megaOpen && !dropdownOpen && !mobileOpen
+          ? '-translate-y-full'
+          : 'translate-y-0'
+      } ${
         scrolled
-          ? 'bg-[#050505]/85 border-b border-white/8 backdrop-blur-md py-3'
+          ? 'bg-[#000000]/90 border-b border-white/10 backdrop-blur-xl py-3'
           : 'bg-transparent py-5'
       }`}
     >
