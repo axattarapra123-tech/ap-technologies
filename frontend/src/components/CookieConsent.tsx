@@ -27,8 +27,8 @@ export default function CookieConsent() {
   if (!show) return null;
 
   return (
-    <div className="fixed bottom-20 left-4 right-4 sm:bottom-6 sm:left-24 sm:right-auto sm:max-w-sm z-[105] animate-in fade-in slide-in-from-bottom-4 duration-300">
-      <div className="glass p-5 rounded-2xl border border-white/10 shadow-2xl flex flex-col gap-4">
+    <div className="fixed bottom-20 left-3 right-3 sm:bottom-5 sm:left-1/2 sm:-translate-x-1/2 sm:right-auto sm:w-[440px] z-[105] animate-in fade-in slide-in-from-bottom-4 duration-300">
+      <div className="glass p-4 sm:p-5 rounded-2xl border border-white/10 shadow-2xl flex flex-col gap-3.5">
         <div className="flex items-start gap-3">
           <div className="p-2 bg-[#0052ff]/10 text-[#00f0ff] rounded-xl flex items-center justify-center">
             {/* Cookie Icon */}

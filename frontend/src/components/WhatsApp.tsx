@@ -8,7 +8,7 @@ export default function WhatsApp() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setVisible(window.scrollY > 240);
+      setVisible(window.scrollY > 360);
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -18,13 +18,13 @@ export default function WhatsApp() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-6 right-5 sm:right-6 z-[99] flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-3 sm:bottom-5 sm:right-5 z-[99] flex flex-col items-end gap-2.5">
       {/* Direct Call Floating Button */}
       <a
         href="tel:+919723690712"
         title="Call AP Technologies (+91 97236 90712)"
         aria-label="Call AP Technologies at +91 97236 90712"
-        className="group relative bg-[#0b1220]/90 backdrop-blur-md border border-[#00f0ff]/35 text-[#00f0ff] p-3.5 rounded-full shadow-[0_0_20px_rgba(0,82,255,0.35)] transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:bg-[#0052ff] hover:text-white active:scale-95 flex items-center justify-center cursor-pointer"
+        className="group relative bg-[#0b1220]/90 backdrop-blur-md border border-[#00f0ff]/35 text-[#00f0ff] p-3 rounded-full shadow-[0_0_20px_rgba(0,82,255,0.35)] transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:bg-[#0052ff] hover:text-white active:scale-95 flex items-center justify-center cursor-pointer"
       >
         <PhoneCall className="w-5 h-5" />
         <span className="pointer-events-none absolute right-14 whitespace-nowrap rounded-lg bg-[#0d0d0d]/95 border border-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white opacity-0 shadow-xl transition-opacity duration-200 group-hover:opacity-100 hidden sm:block">

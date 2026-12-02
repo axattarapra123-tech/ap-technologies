@@ -298,11 +298,11 @@ const HIGHLIGHT_TECH_ROWS = [
 ];
 
 export default function HomePage() {
-  const [projects, setProjects] = useState<any[]>([]);
-  const [pricing, setPricing] = useState<any[]>([]);
-  const [faqs, setFaqs] = useState<any[]>([]);
+  const [projects, setProjects] = useState<any[]>(FALLBACK_PROJECTS);
+  const [pricing, setPricing] = useState<any[]>(FALLBACK_PRICING);
+  const [faqs, setFaqs] = useState<any[]>(FALLBACK_FAQS);
   const [testimonials, setTestimonials] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   const [motionPaused, setMotionPaused] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
@@ -408,6 +408,8 @@ export default function HomePage() {
         <img
           src="/images/ai-abstract.jpg"
           alt="AP Technologies 3D Neural Glass Artwork"
+          decoding="async"
+          fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-screen pointer-events-none select-none z-0"
         />
 
@@ -590,6 +592,8 @@ export default function HomePage() {
                       <img
                         src={tile.image}
                         alt={tile.title}
+                        loading="lazy"
+                        decoding="async"
                         className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-105 transition-transform duration-500 pointer-events-none"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#03050a] via-[#03050a]/75 to-[#03050a]/45 pointer-events-none" />
@@ -667,6 +671,8 @@ export default function HomePage() {
               <img
                 src="/images/founder-office.jpg"
                 alt="Akshat Tarapara - Founder & CEO, AP Technologies"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
@@ -756,6 +762,8 @@ export default function HomePage() {
               <img
                 src={spotlightPrimary.coverImage || '/images/case-healthtech.jpg'}
                 alt={spotlightPrimary.title}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500"
               />
               <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#00f0ff]/30 text-[9px] font-mono uppercase text-[#00f0ff]">
@@ -801,6 +809,8 @@ export default function HomePage() {
               <img
                 src="/images/case-proptech.jpg"
                 alt="3D Spatial PropTech Architecture"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
@@ -1115,6 +1125,8 @@ export default function HomePage() {
             <img
               src="/images/studio-culture.jpg"
               alt="AP Technologies Engineering Workspace"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />

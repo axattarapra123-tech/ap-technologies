@@ -1,4 +1,12 @@
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+const CONFIGURED_API_URL = process.env.NEXT_PUBLIC_API_URL?.trim();
+const BASE_URL = CONFIGURED_API_URL || 'http://localhost:5000/api';
+
+function isLocalhostFallbackUnavailable() {
+  if (CONFIGURED_API_URL) return false;
+  if (typeof window === 'undefined') return true;
+  const host = window.location.hostname;
+  return host !== 'localhost' && host !== '127.0.0.1';
+}
 
 // Helper to retrieve auth token
 export const getAuthToken = (): string | null => {
@@ -22,8 +30,12 @@ export const removeAuthToken = () => {
   }
 };
 
-// Generic fetch client supporting authorization headers with a 2-second network timeout
+// Generic fetch client supporting authorization headers with a 1.5-second network timeout
 async function fetchClient(endpoint: string, options: RequestInit = {}) {
+  if (isLocalhostFallbackUnavailable()) {
+    throw new Error('Static fallback mode: no external API configured');
+  }
+
   const token = getAuthToken();
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',

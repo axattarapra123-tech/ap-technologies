@@ -83,12 +83,12 @@ export default function LiveChat() {
   };
 
   return (
-    <div className="fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-[99]">
+    <div className="fixed bottom-4 left-3 sm:bottom-5 sm:left-5 z-[99]">
       {/* Chat Button */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="bg-gradient-to-r from-[#0052ff] to-[#00f0ff] text-white p-3.5 rounded-full shadow-[0_0_20px_rgba(0,82,255,0.4)] transition-all duration-300 hover:scale-110 hover:-translate-y-1 active:scale-95 flex items-center justify-center cursor-pointer"
+          className="bg-gradient-to-r from-[#0052ff] to-[#00f0ff] text-white p-3 rounded-full shadow-[0_0_20px_rgba(0,82,255,0.4)] transition-all duration-300 hover:scale-110 hover:-translate-y-1 active:scale-95 flex items-center justify-center cursor-pointer"
           aria-label="Open Live Chat"
         >
           {/* Chat Icon SVG */}
