@@ -39,9 +39,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="antialiased scroll-smooth"
+      className="dark antialiased scroll-smooth"
     >
-      <body className="bg-[#050505] text-[#f3f4f6]">
+      <body className="bg-[#050505] text-[#f3f4f6] overflow-x-hidden">
         {/* Core Layout Enhancements */}
         <PageLoader />
         <ScrollProgress />

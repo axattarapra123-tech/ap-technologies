@@ -275,7 +275,9 @@ export default function Navbar() {
         {/* Mobile Hamburger Toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden text-white/80 hover:text-white focus:outline-none z-50 cursor-pointer"
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileOpen}
+          className="lg:hidden text-white/80 hover:text-white focus:outline-none z-50 cursor-pointer p-1"
         >
           {mobileOpen ? (
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -291,8 +293,8 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 bg-[#050505] z-40 flex flex-col p-8 pt-24 border-t border-white/5 animate-in fade-in slide-in-from-right duration-300">
-          <nav className="flex flex-col gap-6 text-sm uppercase tracking-widest text-white/70 font-display">
+        <div className="lg:hidden fixed inset-0 bg-[#050505]/98 backdrop-blur-xl z-40 flex flex-col p-8 pt-24 pb-10 overflow-y-auto border-t border-white/5 animate-in fade-in slide-in-from-right duration-300">
+          <nav className="flex flex-col gap-5 text-sm uppercase tracking-widest text-white/70 font-display mb-8">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <Link href="/about" className="hover:text-white transition-colors">About</Link>
             <Link href="/services" className="hover:text-white transition-colors">Services (28 Grid)</Link>

@@ -295,21 +295,9 @@ async function main() {
   }
   console.log(`✔ Seeded ${pricing.length} Pricing Packages`);
 
-  // 6. Create Testimonials
-  const testimonials = [
-    { name: 'Alex Thompson', role: 'CTO', company: 'HealthPulse Systems', text: 'AP Technologies built our EHR telemedicine platform in record time. Their architectural decisions and dark design aesthetics are state-of-the-art.', avatar: '/avatars/alex.jpg', rating: 5 },
-    { name: 'Meera Nair', role: 'Founder', company: 'HabitFit', text: 'The gym management dashboard they delivered automated all membership plans. Our customer check-in queues literally dropped to zero.', avatar: '/avatars/meera.jpg', rating: 5 },
-  ];
-
-  let testCount = 0;
-  for (const t of testimonials) {
-    const existing = await prisma.testimonial.findFirst({ where: { name: t.name } });
-    if (!existing) {
-      await prisma.testimonial.create({ data: t });
-      testCount++;
-    }
-  }
-  console.log(`✔ Seeded ${testCount} Testimonials`);
+  // 6. Clear fake sample testimonials (real client reviews can be added via Admin CMS)
+  await prisma.testimonial.deleteMany({});
+  console.log('✔ Cleared placeholder testimonials (Zero fake reviews policy)');
 
   // 7. Create Team Members (Clear and re-seed clean list)
   await prisma.team.deleteMany({});
