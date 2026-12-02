@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
+import { SITE_URL } from '@/lib/seo';
 
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -26,14 +27,18 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'AP Technologies | Building Powerful Digital Solutions',
   description: 'Premium software development company helping startups, SMEs, and enterprises build fast, scalable, secure, and beautiful digital products.',
   keywords: 'Software development, Next.js developer, SaaS platform, Mobile application, Enterprise software, AI integrations, Custom CRM/ERP, Web design',
   authors: [{ name: 'AP Technologies' }],
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
   openGraph: {
     title: 'AP Technologies | Premium Software Development',
     description: 'We design and develop custom websites, SaaS platforms, AI systems, and enterprise tools that drive business value.',
-    url: 'https://aptech.com',
+    url: `${SITE_URL}/`,
     siteName: 'AP Technologies',
     locale: 'en_US',
     type: 'website',
