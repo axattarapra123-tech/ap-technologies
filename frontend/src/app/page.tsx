@@ -300,6 +300,7 @@ export default function HomePage() {
   const [motionPaused, setMotionPaused] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
+  const [mobileTechIdx, setMobileTechIdx] = useState(0);
 
   // News ticker state (Accenture Flickity-style)
   const [newsIndex, setNewsIndex] = useState(0);
@@ -357,7 +358,15 @@ export default function HomePage() {
     return () => clearInterval(timer);
   }, [newsPlaying]);
 
-  // GSAP ScrollTrigger Pin & Scale for Careers / Studio Culture Section (Desktop)
+  // Auto-glide mobile Tech Matrix highlight every 1800ms
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setMobileTechIdx((prev) => (prev + 1) % HIGHLIGHT_TECH_ROWS.flat().length);
+    }, 1800);
+    return () => clearInterval(timer);
+  }, []);
+
+  // GSAP ScrollTrigger Pin & Scale for Careers / Studio Culture Section (Desktop + Mobile)
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
@@ -387,6 +396,45 @@ export default function HomePage() {
         { opacity: 0, x: 40 },
         { opacity: 1, x: 0, duration: 0.8, ease: 'power2.out' },
         '-=0.55'
+      );
+    });
+
+    mm.add('(max-width: 1023px)', () => {
+      const container = careersPinRef.current;
+      const media = careersMediaRef.current;
+      const text = careersTextRef.current;
+      if (!container || !media || !text) return;
+
+      gsap.fromTo(
+        media,
+        { scale: 0.92, opacity: 0.7 },
+        {
+          scale: 1,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: container,
+            start: 'top 85%',
+            end: 'top 35%',
+            scrub: 0.8,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        text,
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: text,
+            start: 'top 88%',
+            toggleActions: 'play none none reverse',
+          },
+        }
       );
     });
 
@@ -450,7 +498,7 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="text-4xl sm:text-6xl md:text-7xl xl:text-[5.25rem] font-black font-display tracking-tight text-white uppercase leading-[0.98]"
+                className="text-[2.15rem] sm:text-6xl md:text-7xl xl:text-[5.25rem] font-black font-display tracking-tight text-white uppercase leading-[0.98]"
               >
                 Together We <br />
                 <span className="inline-flex items-center gap-2 sm:gap-3">
@@ -530,16 +578,18 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Accessible Motion Pause/Play Toggle (Bottom-left, matching Accenture) */}
-        <button
-          type="button"
-          onClick={() => setMotionPaused((prev) => !prev)}
-          aria-label={motionPaused ? 'Play background animation' : 'Pause background animation'}
-          className="absolute bottom-6 left-5 sm:left-8 lg:left-12 z-20 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-[10px] uppercase tracking-wider font-mono text-white/70 hover:text-white transition-colors cursor-pointer"
-        >
-          {motionPaused ? <Play className="w-3 h-3 text-[#00f0ff]" /> : <Pause className="w-3 h-3 text-[#00f0ff]" />}
-          <span>{motionPaused ? 'Play Motion' : 'Pause Motion'}</span>
-        </button>
+        {/* Accessible Motion Pause/Play Toggle (Flow-safe on mobile, bottom-left on desktop) */}
+        <div className="max-w-7xl mx-auto w-full mt-10 lg:mt-0">
+          <button
+            type="button"
+            onClick={() => setMotionPaused((prev) => !prev)}
+            aria-label={motionPaused ? 'Play background animation' : 'Pause background animation'}
+            className="lg:absolute lg:bottom-6 lg:left-12 z-20 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-[10px] uppercase tracking-wider font-mono text-white/70 hover:text-white transition-colors cursor-pointer"
+          >
+            {motionPaused ? <Play className="w-3 h-3 text-[#00f0ff]" /> : <Pause className="w-3 h-3 text-[#00f0ff]" />}
+            <span>{motionPaused ? 'Play Motion' : 'Pause Motion'}</span>
+          </button>
+        </div>
       </section>
 
       {/* ============================================================ */}
@@ -568,61 +618,81 @@ export default function HomePage() {
           {EDITORIAL_TILES.map((tile, idx) => {
             const isLight = tile.theme === 'light';
             return (
-              <Link
+              <motion.div
                 key={idx}
-                href={tile.href}
-                className={`group relative h-[280px] sm:h-[310px] rounded-2xl overflow-hidden border transition-all duration-300 flex flex-col justify-between p-6 ${
-                  isLight
-                    ? 'bg-[#f4f6fa] border-white/20 text-[#050505]'
-                    : `bg-gradient-to-br ${tile.accent} border-white/10 text-white`
-                }`}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: (idx % 4) * 0.06 }}
+                whileTap={{ scale: 0.985 }}
               >
-                {/* Decorative geometric grid accent on front face */}
-                <div
-                  className={`absolute -bottom-8 -right-8 w-36 h-36 rounded-full blur-2xl pointer-events-none transition-transform duration-500 group-hover:scale-125 ${
-                    isLight ? 'bg-[#0052ff]/15' : 'bg-[#00f0ff]/15'
-                  }`}
-                />
-
-                {/* Front Face */}
-                <div className="relative z-10 transition-all duration-300 group-hover:opacity-15 group-hover:blur-[2px]">
-                  <span
-                    className={`text-[9px] font-mono uppercase tracking-[0.2em] block mb-3 font-bold ${
-                      isLight ? 'text-[#0052ff]' : 'text-[#00f0ff]'
-                    }`}
-                  >
-                    {tile.tag}
-                  </span>
-                  <h3 className="text-lg sm:text-xl font-bold font-display leading-snug tracking-tight">
-                    {tile.title}
-                  </h3>
-                </div>
-
-                <div className="relative z-10 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider transition-opacity duration-300 group-hover:opacity-0">
-                  <span className={isLight ? 'text-black/50' : 'text-white/50'}>0{idx + 1}</span>
-                  <span className={isLight ? 'text-[#0052ff]' : 'text-[#00f0ff]'}>Hover to expand</span>
-                </div>
-
-                {/* Accenture-style Hover Card-Back Scrim Reveal */}
-                <div
-                  className={`absolute inset-0 z-20 p-6 flex flex-col justify-between opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 backdrop-blur-md ${
-                    isLight ? 'bg-[#060913]/95 text-white' : 'bg-[#050811]/92 text-white'
+                <Link
+                  href={tile.href}
+                  className={`group relative min-h-[240px] sm:h-[310px] rounded-2xl overflow-hidden border transition-all duration-300 flex flex-col justify-between p-6 ${
+                    isLight
+                      ? 'bg-[#f4f6fa] border-white/20 text-[#050505]'
+                      : `bg-gradient-to-br ${tile.accent} border-white/10 text-white`
                   }`}
                 >
-                  <div>
-                    <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-[#00f0ff] block mb-2.5">
+                  {/* Decorative geometric grid accent on front face */}
+                  <div
+                    className={`absolute -bottom-8 -right-8 w-36 h-36 rounded-full blur-2xl pointer-events-none transition-transform duration-500 group-hover:scale-125 ${
+                      isLight ? 'bg-[#0052ff]/15' : 'bg-[#00f0ff]/15'
+                    }`}
+                  />
+
+                  {/* Front Face */}
+                  <div className="relative z-10 transition-all duration-300 lg:group-hover:opacity-15 lg:group-hover:blur-[2px]">
+                    <span
+                      className={`text-[9px] font-mono uppercase tracking-[0.2em] block mb-2.5 font-bold ${
+                        isLight ? 'text-[#0052ff]' : 'text-[#00f0ff]'
+                      }`}
+                    >
                       {tile.tag}
                     </span>
-                    <p className="text-xs leading-relaxed text-white/80 font-light">{tile.summary}</p>
+                    <h3 className="text-lg sm:text-xl font-bold font-display leading-snug tracking-tight">
+                      {tile.title}
+                    </h3>
+                    <p
+                      className={`lg:hidden mt-3 text-[11.5px] leading-relaxed line-clamp-2 ${
+                        isLight ? 'text-black/70' : 'text-white/65'
+                      }`}
+                    >
+                      {tile.summary}
+                    </p>
                   </div>
-                  <div className="flex items-center justify-end gap-2 text-[10px] font-bold uppercase tracking-wider text-[#00f0ff]">
-                    <span>Expand</span>
-                    <span className="w-6 h-6 rounded bg-[#0052ff] text-white flex items-center justify-center">
-                      <ChevronRight className="w-3.5 h-3.5" />
+
+                  <div className="relative z-10 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider transition-opacity duration-300 lg:group-hover:opacity-0 mt-4">
+                    <span className={isLight ? 'text-black/50' : 'text-white/50'}>0{idx + 1}</span>
+                    <span className={`hidden lg:inline ${isLight ? 'text-[#0052ff]' : 'text-[#00f0ff]'}`}>
+                      Hover to expand
+                    </span>
+                    <span className={`inline-flex lg:hidden items-center gap-1 ${isLight ? 'text-[#0052ff]' : 'text-[#00f0ff]'}`}>
+                      Explore <ChevronRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
-                </div>
-              </Link>
+
+                  {/* Accenture-style Desktop Hover Card-Back Scrim Reveal */}
+                  <div
+                    className={`hidden lg:flex absolute inset-0 z-20 p-6 flex-col justify-between opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 backdrop-blur-md ${
+                      isLight ? 'bg-[#060913]/95 text-white' : 'bg-[#050811]/92 text-white'
+                    }`}
+                  >
+                    <div>
+                      <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-[#00f0ff] block mb-2.5">
+                        {tile.tag}
+                      </span>
+                      <p className="text-xs leading-relaxed text-white/80 font-light">{tile.summary}</p>
+                    </div>
+                    <div className="flex items-center justify-end gap-2 text-[10px] font-bold uppercase tracking-wider text-[#00f0ff]">
+                      <span>Expand</span>
+                      <span className="w-6 h-6 rounded bg-[#0052ff] text-white flex items-center justify-center">
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
             );
           })}
         </div>
@@ -876,18 +946,59 @@ export default function HomePage() {
               </Link>
             </motion.div>
 
-            {/* Mobile Clean Fallback Cards */}
-            <div className="md:hidden space-y-4">
+            {/* Mobile Animated Jewel-Tone Cards (Full Motion Parity) */}
+            <div className="md:hidden space-y-5">
               {[
-                { num: 'Pillar 01', title: 'Bespoke UI/UX & Motion Systems', desc: 'Zero cookie-cutter templates. Handcrafted typography, Framer Motion, and GSAP choreography.', bg: 'from-[#0052ff] to-[#003199]' },
-                { num: 'Pillar 02', title: 'Hardened Full-Stack Scale', desc: 'Next.js 15, Node.js, PostgreSQL, and Prisma ORM built for speed and security.', bg: 'from-[#0891b2] to-[#0e7490]' },
-                { num: 'Pillar 03', title: '100% Ownership & Clear INR Pricing', desc: 'Direct Founder oversight, clean code handover, and packages starting at ₹14,999.', bg: 'from-[#4338ca] to-[#312e81]' },
+                {
+                  num: 'Pillar 01',
+                  title: 'Bespoke UI/UX & Motion Systems',
+                  desc: 'Zero cookie-cutter templates. Handcrafted typography, Framer Motion, and GSAP choreography that convert visitors.',
+                  bg: 'from-[#0052ff] to-[#003199]',
+                  href: '/services',
+                  cta: 'Explore Craft',
+                },
+                {
+                  num: 'Pillar 02',
+                  title: 'Hardened Full-Stack Scale',
+                  desc: 'Next.js 15, Node.js, PostgreSQL, and Prisma ORM with JWT security, rate limiting, and 95+ Lighthouse targets.',
+                  bg: 'from-[#0891b2] to-[#0e7490]',
+                  href: '/process',
+                  cta: 'View 9-Stage Process',
+                },
+                {
+                  num: 'Pillar 03',
+                  title: '100% Ownership & Clear INR Pricing',
+                  desc: 'Direct Founder oversight, clean source-code handover, and clear milestone pricing starting at ₹14,999.',
+                  bg: 'from-[#4338ca] to-[#312e81]',
+                  href: '/pricing',
+                  cta: 'View Pricing',
+                },
               ].map((c, i) => (
-                <div key={i} className={`p-7 rounded-2xl bg-gradient-to-br ${c.bg} text-white border border-white/15`}>
-                  <span className="text-[9px] font-mono uppercase tracking-widest text-white/75 block mb-2">{c.num}</span>
-                  <h3 className="text-lg font-bold font-display mb-2">{c.title}</h3>
-                  <p className="text-xs text-white/85 font-light">{c.desc}</p>
-                </div>
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 36, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  whileTap={{ scale: 0.985 }}
+                  className={`p-7 rounded-3xl bg-gradient-to-br ${c.bg} text-white border border-white/15 relative overflow-hidden shadow-xl`}
+                >
+                  <svg className="absolute -right-8 -bottom-8 w-36 h-36 text-white/10 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="40" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" />
+                    <circle cx="50" cy="50" r="24" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+                  <span className="text-[9px] font-mono uppercase tracking-widest text-white/75 block mb-2">
+                    {c.num}
+                  </span>
+                  <h3 className="text-xl font-bold font-display mb-2.5 leading-snug">{c.title}</h3>
+                  <p className="text-xs text-white/85 font-light leading-relaxed mb-5">{c.desc}</p>
+                  <Link
+                    href={c.href}
+                    className="text-[10px] uppercase font-bold tracking-wider inline-flex items-center gap-1.5 text-white"
+                  >
+                    {c.cta} <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -1054,15 +1165,30 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 md:hidden">
-          {HIGHLIGHT_TECH_ROWS.flat().map((tech, i) => (
-            <div
-              key={i}
-              className="glass p-3.5 rounded-xl border border-white/10 text-center font-mono text-[11px] text-white/80 uppercase tracking-wider"
-            >
-              {tech.label}
-            </div>
-          ))}
+        {/* Mobile Tap & Auto-Gliding Highlight Tech Matrix */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 md:hidden">
+          {HIGHLIGHT_TECH_ROWS.flat().map((tech, i) => {
+            const isActive = mobileTechIdx === i;
+            return (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setMobileTechIdx(i)}
+                className="relative p-3.5 rounded-xl border border-white/10 bg-white/[0.02] text-center font-mono text-[11px] uppercase tracking-wider overflow-hidden cursor-pointer"
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="mobileTechGlow"
+                    transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                    className="absolute inset-0 bg-gradient-to-r from-[#0052ff] to-[#00a8ff] opacity-90"
+                  />
+                )}
+                <span className={`relative z-10 transition-colors ${isActive ? 'text-white font-bold' : 'text-white/70'}`}>
+                  ( {tech.label} )
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 

@@ -52,6 +52,7 @@ body {
   color: #f3f4f6;
   font-family: var(--font-inter), system-ui, sans-serif;
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Custom Interactive Cursor Elements */

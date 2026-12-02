@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronRight, PhoneCall, X } from 'lucide-react';
 
 interface ServiceItem {
   name: string;
@@ -39,6 +41,18 @@ export default function Navbar() {
     setDropdownOpen(false);
     setMobileOpen(false);
   }, [pathname]);
+
+  // Lock body scroll when mobile drawer is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
 
   const webServices: ServiceItem[] = [
     { name: 'Business Websites', slug: 'business-websites' },
@@ -78,17 +92,18 @@ export default function Navbar() {
   ];
 
   return (
-    <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        hiddenNav && !megaOpen && !dropdownOpen && !mobileOpen
-          ? '-translate-y-full'
-          : 'translate-y-0'
-      } ${
-        scrolled
-          ? 'bg-[#000000]/90 border-b border-white/10 backdrop-blur-xl py-3'
-          : 'bg-transparent py-5'
-      }`}
-    >
+    <>
+      <header
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+          hiddenNav && !megaOpen && !dropdownOpen && !mobileOpen
+            ? '-translate-y-full'
+            : 'translate-y-0'
+        } ${
+          scrolled
+            ? 'bg-[#000000]/90 border-b border-white/10 backdrop-blur-xl py-3'
+            : 'bg-transparent py-5'
+        }`}
+      >
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
         {/* Futuristic AP Logo */}
         <Link href="/" className="flex items-center gap-3 group relative z-50 select-none">
@@ -283,48 +298,111 @@ export default function Navbar() {
 
         {/* Mobile Hamburger Toggle */}
         <button
+          type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
-          className="lg:hidden text-white/80 hover:text-white focus:outline-none z-50 cursor-pointer p-1"
+          className="lg:hidden text-white/90 hover:text-[#00f0ff] focus:outline-none z-50 cursor-pointer p-2 rounded-xl border border-white/10 bg-white/[0.04]"
         >
           {mobileOpen ? (
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <X className="w-5 h-5" />
           ) : (
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 6h16M4 12h16m-7 6h7" />
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           )}
         </button>
       </div>
-
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 bg-[#050505]/98 backdrop-blur-xl z-40 flex flex-col p-8 pt-24 pb-10 overflow-y-auto border-t border-white/5 animate-in fade-in slide-in-from-right duration-300">
-          <nav className="flex flex-col gap-5 text-sm uppercase tracking-widest text-white/70 font-display mb-8">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <Link href="/about" className="hover:text-white transition-colors">About</Link>
-            <Link href="/services" className="hover:text-white transition-colors">Services (28 Grid)</Link>
-            <Link href="/portfolio" className="hover:text-white transition-colors">Portfolio & Cases</Link>
-            <Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link>
-            <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
-            <Link href="/careers" className="hover:text-white transition-colors">Careers</Link>
-            <Link href="/process" className="hover:text-white transition-colors">Process</Link>
-            <Link href="/faq" className="hover:text-white transition-colors">FAQ</Link>
-            <Link href="/contact" className="hover:text-white text-[#00f0ff] font-bold">Contact</Link>
-          </nav>
-          <div className="mt-auto">
-            <Link
-              href="/contact"
-              className="w-full text-center block text-xs uppercase font-bold tracking-wider bg-gradient-to-r from-[#0052ff] to-[#00f0ff] text-white py-3.5 rounded-xl shadow-[0_0_20px_rgba(0,82,255,0.25)]"
-            >
-              Start Your Project
-            </Link>
-          </div>
-        </div>
-      )}
     </header>
+
+      {/* Mobile Full-Screen Drawer (Rendered OUTSIDE header to avoid fixed-inside-transform clipping) */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, x: '100%' }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: '100%' }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden fixed inset-0 h-dvh w-full bg-[#050507]/98 backdrop-blur-2xl z-[120] flex flex-col justify-between overflow-y-auto"
+          >
+            {/* Sticky Drawer Top Header */}
+            <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-[#050507]/95 backdrop-blur-xl border-b border-white/10">
+              <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-3">
+                <img src="/logo.jpg" alt="AP Technologies Logo" className="w-9 h-9 rounded-full border border-white/15" />
+                <div>
+                  <span className="text-xs font-display font-black tracking-[0.18em] text-white uppercase block">
+                    AP Technologies
+                  </span>
+                  <span className="text-[9px] text-[#00f0ff] uppercase tracking-widest block">
+                    Navigation Menu
+                  </span>
+                </div>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close navigation menu"
+                className="p-2 rounded-xl border border-white/15 bg-white/[0.05] text-white hover:text-[#00f0ff] cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Full Navigation Links */}
+            <nav className="flex flex-col gap-1.5 px-6 py-6 text-sm uppercase tracking-wider font-display">
+              {[
+                { href: '/', label: 'Home' },
+                { href: '/services', label: 'Services (28)' },
+                { href: '/solutions', label: 'Solutions' },
+                { href: '/portfolio', label: 'Portfolio & Case Studies' },
+                { href: '/pricing', label: 'Pricing (INR)' },
+                { href: '/about', label: 'About Us' },
+                { href: '/industries', label: 'Industries' },
+                { href: '/process', label: '9-Stage Process' },
+                { href: '/blog', label: 'Blog & Insights' },
+                { href: '/careers', label: 'Careers' },
+                { href: '/faq', label: 'FAQs' },
+                { href: '/contact', label: 'Contact Us' },
+              ].map((item) => {
+                const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex items-center justify-between px-4 py-3 rounded-xl border transition-all ${
+                      isActive
+                        ? 'bg-[#0052ff]/15 border-[#00f0ff]/40 text-[#00f0ff] font-bold'
+                        : 'bg-white/[0.02] border-white/5 text-white/80 hover:text-white hover:bg-white/[0.05]'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronRight className="w-4 h-4 opacity-60" />
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Drawer Footer CTAs */}
+            <div className="px-6 pb-8 pt-4 border-t border-white/10 space-y-3 bg-[#050507]">
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="w-full text-center block text-xs uppercase font-bold tracking-wider bg-gradient-to-r from-[#0052ff] to-[#00f0ff] text-white py-3.5 rounded-xl shadow-[0_0_20px_rgba(0,82,255,0.3)]"
+              >
+                Start Your Project
+              </Link>
+              <a
+                href="tel:+919723690712"
+                className="w-full inline-flex items-center justify-center gap-2 text-[11px] uppercase font-bold tracking-wider border border-white/15 text-white/85 py-3 rounded-xl bg-white/[0.03]"
+              >
+                <PhoneCall className="w-3.5 h-3.5 text-[#00f0ff]" />
+                <span>Call +91 97236 90712</span>
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

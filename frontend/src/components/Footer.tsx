@@ -186,7 +186,7 @@ export default function Footer() {
           <Link href="/terms" className="hover:text-[#00f0ff] transition-colors">Terms of Service</Link>
           <button
             onClick={() => {
-              localStorage.removeItem('cookie-consent-accepted');
+              localStorage.removeItem('ap_tech_cookie_consent');
               window.location.reload();
             }}
             className="hover:text-[#00f0ff] transition-colors cursor-pointer bg-transparent border-none p-0 text-[10px] uppercase font-bold tracking-wider"

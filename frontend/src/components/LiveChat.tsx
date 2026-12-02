@@ -83,7 +83,7 @@ export default function LiveChat() {
   };
 
   return (
-    <div className="fixed bottom-6 left-6 z-[99]">
+    <div className="fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-[99]">
       {/* Chat Button */}
       {!isOpen && (
         <button
@@ -100,7 +100,7 @@ export default function LiveChat() {
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="glass w-[330px] h-[430px] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-white/10 animate-in fade-in-50 zoom-in-95 duration-200">
+        <div className="glass w-[calc(100vw-2rem)] max-w-[330px] h-[420px] max-h-[75dvh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-white/10 animate-in fade-in-50 zoom-in-95 duration-200">
           {/* Header */}
           <div className="bg-gradient-to-r from-[#0052ff]/80 to-[#00f0ff]/80 p-4 flex justify-between items-center border-b border-white/10">
             <div className="flex items-center gap-3">
