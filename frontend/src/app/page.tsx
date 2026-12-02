@@ -8,11 +8,15 @@ import {
   ArrowRight,
   Check,
   ChevronRight,
+  Clock,
   Globe,
   Pause,
   Play,
+  Rocket,
+  ShieldCheck,
 } from 'lucide-react';
 import ParticleNetwork from '@/components/ParticleNetwork';
+import { CountryFlag } from '@/components/CountryFlag';
 import { api } from '@/lib/api';
 import { LightLines } from '@/components/ui/light-lines';
 import { BorderBeam } from '@/components/ui/border-beam';
@@ -695,7 +699,7 @@ export default function HomePage() {
             <blockquote className="text-xl sm:text-3xl lg:text-[2rem] font-display font-medium text-white leading-[1.3] tracking-tight">
               “Technology should never feel like a generic template. We engineer fast, secure, and bespoke digital products built around human clarity and measurable business growth.”
             </blockquote>
-            <div className="pt-2 flex flex-wrap items-center gap-6">
+            <div className="pt-2 flex flex-wrap items-center gap-5">
               <span className="text-xs text-white/50">Akshat Tarapara — Founder &amp; CEO</span>
               <Link000
                 href="/about"
@@ -704,6 +708,29 @@ export default function HomePage() {
                 Meet Our Team
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link000>
+              <a
+                href="https://www.linkedin.com/in/akshat-tarapra-645a45294"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[10px] uppercase font-bold tracking-wider text-white/75 hover:text-[#00f0ff] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 hover:border-[#00f0ff]/40 transition-all"
+              >
+                <svg
+                  className="w-3.5 h-3.5 text-[#00f0ff] shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                </svg>
+                LinkedIn Profile
+              </a>
+              <Link
+                href="/contact"
+                className="text-[10px] uppercase font-bold tracking-wider text-black bg-[#00f0ff] hover:bg-white inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg transition-colors"
+              >
+                Book Founder Call
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
         </div>
@@ -875,9 +902,12 @@ export default function HomePage() {
                 >
                   {isSelected && <BorderBeam size={120} duration={8} colorFrom="#0052ff" colorTo="#00f0ff" />}
                   <div className="relative z-10 flex items-center justify-between mb-4">
-                    <span className="px-2.5 py-1 rounded-lg bg-[#0052ff]/20 border border-[#00f0ff]/30 text-[#00f0ff] font-mono text-[10px] font-bold tracking-widest">
-                      {country.code}
-                    </span>
+                    <div className="flex items-center gap-2.5">
+                      <CountryFlag code={country.code} />
+                      <span className="px-2 py-0.5 rounded-md bg-[#0052ff]/20 border border-[#00f0ff]/30 text-[#00f0ff] font-mono text-[10px] font-bold tracking-widest">
+                        {country.code}
+                      </span>
+                    </div>
                     <span className="text-[9px] font-mono text-white/45 uppercase">{country.timezone}</span>
                   </div>
                   <h3 className="relative z-10 text-base font-bold text-white font-display uppercase tracking-wide">
@@ -893,6 +923,32 @@ export default function HomePage() {
               );
             })}
           </div>
+
+          {CLIENT_COUNTRIES[activeCountryIdx] && (
+            <div className="mt-6 glass rounded-2xl border border-[#00f0ff]/20 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5">
+                <CountryFlag
+                  code={CLIENT_COUNTRIES[activeCountryIdx].code}
+                  className="w-10 h-7 rounded-md overflow-hidden border border-white/20 shrink-0 shadow-md"
+                />
+                <div>
+                  <p className="text-xs font-bold text-white uppercase tracking-wider font-display">
+                    Serving {CLIENT_COUNTRIES[activeCountryIdx].name} • {CLIENT_COUNTRIES[activeCountryIdx].hub}
+                  </p>
+                  <p className="text-[11px] text-white/60 font-light mt-0.5">
+                    Dedicated {CLIENT_COUNTRIES[activeCountryIdx].timezone} communication overlap with transparent milestone billing.
+                  </p>
+                </div>
+              </div>
+              <Link
+                href="/contact"
+                className="shrink-0 bg-[#0052ff] hover:bg-[#00f0ff] hover:text-black text-white text-[10px] font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl transition-all inline-flex items-center gap-2"
+              >
+                Start {CLIENT_COUNTRIES[activeCountryIdx].code} Project
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 
@@ -1260,8 +1316,15 @@ export default function HomePage() {
               {pricing.map((p, idx) => {
                 const features = JSON.parse(p.features || '[]');
                 let buttonText = 'Get Started';
-                if (p.name.includes('Business') || idx === 1) buttonText = 'Start Your Project';
-                if (p.name.includes('Enterprise') || idx === 2) buttonText = 'Request a Quote';
+                let planSlug = 'starter';
+                if (p.name.includes('Business') || idx === 1) {
+                  buttonText = 'Start Your Project';
+                  planSlug = 'business';
+                }
+                if (p.name.includes('Enterprise') || idx === 2) {
+                  buttonText = 'Request a Quote';
+                  planSlug = 'enterprise';
+                }
 
                 return (
                   <div
@@ -1301,7 +1364,7 @@ export default function HomePage() {
                       </ul>
                     </div>
                     <Link
-                      href="/contact"
+                      href={`/contact?plan=${planSlug}`}
                       className={`relative z-10 w-full text-center block text-[10px] uppercase font-bold tracking-wider py-3.5 rounded-xl transition-all cursor-pointer ${
                         p.popular
                           ? 'bg-gradient-to-r from-[#0052ff] to-[#00f0ff] text-white shadow-[0_0_15px_rgba(0,82,255,0.25)] hover:shadow-[0_0_25px_rgba(0,240,255,0.4)]'
@@ -1316,7 +1379,49 @@ export default function HomePage() {
             </div>
           )}
 
-          <p className="text-center text-white/45 text-[11.5px] max-w-2xl mx-auto mt-10 leading-relaxed font-light">
+          {/* 3-Step Client Onboarding Strip */}
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="glass rounded-2xl border border-white/10 p-5 flex items-start gap-3.5">
+              <div className="w-9 h-9 rounded-xl bg-[#0052ff]/20 border border-[#00f0ff]/30 flex items-center justify-center shrink-0">
+                <Clock className="w-4 h-4 text-[#00f0ff]" />
+              </div>
+              <div>
+                <span className="text-[9px] font-mono text-[#00f0ff] uppercase tracking-widest">Step 01</span>
+                <h5 className="text-xs font-bold text-white uppercase tracking-wide mt-0.5">Free 30-Min Discovery Call</h5>
+                <p className="text-[11px] text-white/55 font-light mt-1 leading-relaxed">
+                  Share your goals directly with Founder Akshat Tarapara on WhatsApp or video call.
+                </p>
+              </div>
+            </div>
+
+            <div className="glass rounded-2xl border border-white/10 p-5 flex items-start gap-3.5">
+              <div className="w-9 h-9 rounded-xl bg-[#0052ff]/20 border border-[#00f0ff]/30 flex items-center justify-center shrink-0">
+                <Rocket className="w-4 h-4 text-[#00f0ff]" />
+              </div>
+              <div>
+                <span className="text-[9px] font-mono text-[#00f0ff] uppercase tracking-widest">Step 02</span>
+                <h5 className="text-xs font-bold text-white uppercase tracking-wide mt-0.5">Custom Architecture &amp; Quote</h5>
+                <p className="text-[11px] text-white/55 font-light mt-1 leading-relaxed">
+                  Receive a structured scope roadmap, tech stack plan, and milestone timeline.
+                </p>
+              </div>
+            </div>
+
+            <div className="glass rounded-2xl border border-white/10 p-5 flex items-start gap-3.5">
+              <div className="w-9 h-9 rounded-xl bg-[#0052ff]/20 border border-[#00f0ff]/30 flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-4 h-4 text-[#00f0ff]" />
+              </div>
+              <div>
+                <span className="text-[9px] font-mono text-[#00f0ff] uppercase tracking-widest">Step 03</span>
+                <h5 className="text-xs font-bold text-white uppercase tracking-wide mt-0.5">Sprint Delivery &amp; Full Ownership</h5>
+                <p className="text-[11px] text-white/55 font-light mt-1 leading-relaxed">
+                  Weekly live preview links with 100% source code, repo, and cloud ownership for your team.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p className="text-center text-white/45 text-[11.5px] max-w-2xl mx-auto mt-8 leading-relaxed font-light">
             Every project is unique. Final pricing depends on project scope, features, integrations, and timeline. Contact AP Technologies for a free consultation and a custom quote.
           </p>
         </div>

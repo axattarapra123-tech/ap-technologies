@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { api } from '@/lib/api';
@@ -16,6 +16,19 @@ export default function ContactPage() {
     service: 'SaaS Development',
     budget: '₹30,000 - ₹75,000',
   });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const plan = new URLSearchParams(window.location.search).get('plan')?.toLowerCase();
+    if (!plan) return;
+    if (plan.includes('starter')) {
+      setFormData((prev) => ({ ...prev, service: 'Business Website', budget: '₹15,000 - ₹30,000' }));
+    } else if (plan.includes('business')) {
+      setFormData((prev) => ({ ...prev, service: 'Business Website', budget: '₹30,000 - ₹75,000' }));
+    } else if (plan.includes('enterprise')) {
+      setFormData((prev) => ({ ...prev, service: 'SaaS Development', budget: '₹75,000 - ₹1,50,000' }));
+    }
+  }, []);
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [validationError, setValidationError] = useState('');

@@ -156,8 +156,15 @@ export default function PricingPage() {
           {pricing.map((p, idx) => {
             const features = JSON.parse(p.features || '[]');
             let buttonText = 'Get Started';
-            if (p.name.includes('Business') || idx === 1) buttonText = 'Start Your Project';
-            if (p.name.includes('Enterprise') || idx === 2) buttonText = 'Request a Quote';
+            let planSlug = 'starter';
+            if (p.name.includes('Business') || idx === 1) {
+              buttonText = 'Start Your Project';
+              planSlug = 'business';
+            }
+            if (p.name.includes('Enterprise') || idx === 2) {
+              buttonText = 'Request a Quote';
+              planSlug = 'enterprise';
+            }
 
             return (
               <div
@@ -197,7 +204,7 @@ export default function PricingPage() {
                   </ul>
                 </div>
                 <Link
-                  href="/contact"
+                  href={`/contact?plan=${planSlug}`}
                   className={`relative z-10 w-full text-center block text-[10px] uppercase font-bold tracking-wider py-3.5 rounded-xl transition-all cursor-pointer ${
                     p.popular
                       ? 'bg-gradient-to-r from-[#0052ff] to-[#00f0ff] text-white shadow-[0_0_15px_rgba(0,82,255,0.2)] hover:shadow-[0_0_25px_rgba(0,240,255,0.4)]'
