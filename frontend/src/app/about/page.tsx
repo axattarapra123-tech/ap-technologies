@@ -150,12 +150,20 @@ export default function AboutPage() {
                 className="glass-card p-8 rounded-3xl text-center flex flex-col items-center relative overflow-hidden"
               >
                 {idx === 0 && <BorderBeam size={160} duration={10} colorFrom="#0052ff" colorTo="#00f0ff" />}
-                <div className="relative z-10 w-20 h-20 rounded-full bg-gradient-to-br from-[#0052ff] to-[#00f0ff] mb-6 flex items-center justify-center text-white text-xl font-bold font-display uppercase tracking-wider shadow-[0_0_25px_rgba(0,82,255,0.3)]">
-                  {t.name
-                    .split(' ')
-                    .map((n: string) => n[0])
-                    .join('')}
-                </div>
+                {idx === 0 ? (
+                  <img
+                    src="/images/founder-office.jpg"
+                    alt={t.name}
+                    className="relative z-10 w-24 h-24 rounded-full object-cover object-top mb-6 border-2 border-[#00f0ff]/40 shadow-[0_0_25px_rgba(0,82,255,0.35)]"
+                  />
+                ) : (
+                  <div className="relative z-10 w-24 h-24 rounded-full bg-gradient-to-br from-[#0052ff] to-[#00f0ff] mb-6 flex items-center justify-center text-white text-xl font-bold font-display uppercase tracking-wider shadow-[0_0_25px_rgba(0,82,255,0.3)]">
+                    {t.name
+                      .split(' ')
+                      .map((n: string) => n[0])
+                      .join('')}
+                  </div>
+                )}
                 <h4 className="relative z-10 text-base font-bold text-white uppercase tracking-wider font-display">
                   {t.name}
                 </h4>

@@ -2,9 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -31,7 +29,7 @@ const FALLBACK_PROJECTS = [
     overview: 'A scalable, HIPAA-ready patient dashboard, clinical scheduling portal, and encrypted telehealth suite.',
     technologies: 'React, Next.js, Node.js, Express, PostgreSQL',
     featured: true,
-    mockupType: 'healthtech',
+    coverImage: '/images/case-healthtech.jpg',
   },
   {
     slug: 'real-estate-platform',
@@ -40,7 +38,7 @@ const FALLBACK_PROJECTS = [
     overview: 'A luxury property discovery and agent directory platform featuring interactive filtering and map views.',
     technologies: 'React, Next.js, Node.js, Express, PostgreSQL',
     featured: true,
-    mockupType: 'proptech',
+    coverImage: '/images/case-proptech.jpg',
   },
   {
     slug: 'architecture-studio',
@@ -49,7 +47,7 @@ const FALLBACK_PROJECTS = [
     overview: 'Bespoke editorial showcase with smooth kinetic scrolling, spatial galleries, and blueprint downloads.',
     technologies: 'React, Next.js, GSAP, Tailwind v4, Framer Motion',
     featured: true,
-    mockupType: 'studio',
+    coverImage: '/images/studio-culture.jpg',
   },
 ];
 
@@ -127,7 +125,7 @@ const EDITORIAL_TILES = [
     summary: 'Isolated tenant schemas, subscription billing via Razorpay & Stripe, and role-based admin consoles built on Next.js 15.',
     href: '/services#saas-development',
     theme: 'dark',
-    accent: 'from-[#0052ff]/35 via-[#00f0ff]/10 to-[#060913]',
+    image: '/images/case-healthtech.jpg',
   },
   {
     tag: 'Artificial Intelligence',
@@ -135,7 +133,7 @@ const EDITORIAL_TILES = [
     summary: 'Custom Gemini and OpenAI integrations that automate customer support, extract structured data, and accelerate operations.',
     href: '/services#ai-integration',
     theme: 'light',
-    accent: '',
+    image: '',
   },
   {
     tag: 'Enterprise Systems',
@@ -143,15 +141,15 @@ const EDITORIAL_TILES = [
     summary: 'Unified inventory, invoicing, sales pipelines, and real-time analytics dashboards tailored to your exact business workflow.',
     href: '/services#custom-crm',
     theme: 'dark',
-    accent: 'from-indigo-600/30 via-[#0052ff]/15 to-[#060913]',
+    image: '/images/studio-culture.jpg',
   },
   {
-    tag: 'Commerce',
-    title: 'High-Converting Digital Storefronts',
-    summary: 'Sub-second product catalogs, cart state persistence, and seamless checkout experiences engineered for maximum conversion.',
+    tag: 'Commerce & Spatial',
+    title: '3D Showcases & Digital Storefronts',
+    summary: 'Sub-second catalogs, spatial 3D showcases, and seamless Razorpay/Stripe checkout experiences built to convert.',
     href: '/services#e-commerce-development',
     theme: 'dark',
-    accent: 'from-cyan-500/25 via-[#0052ff]/10 to-[#060913]',
+    image: '/images/case-proptech.jpg',
   },
   {
     tag: 'Perspective',
@@ -159,7 +157,7 @@ const EDITORIAL_TILES = [
     summary: 'Eliminate bloated plugins and slow page builders. Clean TypeScript codebases achieve 95+ Lighthouse scores effortlessly.',
     href: '/blog/nextjs-15-tailwind-v4-guide',
     theme: 'light',
-    accent: '',
+    image: '',
   },
   {
     tag: 'Web Platforms',
@@ -167,7 +165,7 @@ const EDITORIAL_TILES = [
     summary: 'Server-rendered speed, technical JSON-LD SEO, and luxury dark-mode design systems that earn instant client trust.',
     href: '/services#nextjs-development',
     theme: 'dark',
-    accent: 'from-[#0052ff]/30 via-sky-500/15 to-[#060913]',
+    image: '/images/ai-abstract.jpg',
   },
   {
     tag: 'Security',
@@ -175,7 +173,7 @@ const EDITORIAL_TILES = [
     summary: 'Parameterized Prisma queries, JWT authentication, rate limiting, and Helmet security headers baked into every backend.',
     href: '/blog/building-secure-enterprise-apis',
     theme: 'light',
-    accent: '',
+    image: '',
   },
   {
     tag: 'Infrastructure',
@@ -183,7 +181,66 @@ const EDITORIAL_TILES = [
     summary: 'Automated Git pipelines, Docker containers, and resilient cloud hosting across AWS, Railway, and edge networks.',
     href: '/services#cloud-deployment',
     theme: 'dark',
-    accent: 'from-[#00f0ff]/25 via-[#0052ff]/20 to-[#060913]',
+    image: '/images/founder-office.jpg',
+  },
+];
+
+const CLIENT_COUNTRIES = [
+  {
+    code: 'IN',
+    name: 'India',
+    hub: 'HQ • Rajkot, Gujarat',
+    focus: 'SaaS Platforms, Business Websites & Custom ERP/CRM',
+    timezone: 'IST (GMT+5:30)',
+  },
+  {
+    code: 'US',
+    name: 'United States',
+    hub: 'Remote Delivery',
+    focus: 'HealthTech Portals, AI Workflows & Next.js Web Apps',
+    timezone: 'EST / PST Overlap',
+  },
+  {
+    code: 'AE',
+    name: 'United Arab Emirates',
+    hub: 'Dubai & Abu Dhabi',
+    focus: 'PropTech Real Estate, 3D Showcases & Corporate Sites',
+    timezone: 'GST (GMT+4)',
+  },
+  {
+    code: 'GB',
+    name: 'United Kingdom',
+    hub: 'London & Remote',
+    focus: 'FinTech Dashboards & Custom Web Applications',
+    timezone: 'GMT / BST Overlap',
+  },
+  {
+    code: 'CA',
+    name: 'Canada',
+    hub: 'Toronto & Remote',
+    focus: 'E-Commerce Portals & SaaS MVPs',
+    timezone: 'EST Overlap',
+  },
+  {
+    code: 'AU',
+    name: 'Australia',
+    hub: 'Sydney & Melbourne',
+    focus: 'Booking Systems & Service Business Websites',
+    timezone: 'AEST Overlap',
+  },
+  {
+    code: 'SG',
+    name: 'Singapore',
+    hub: 'APAC Tech Hub',
+    focus: 'AI Chatbots, API Integrations & Cloud Systems',
+    timezone: 'SGT (GMT+8)',
+  },
+  {
+    code: 'DE',
+    name: 'Germany',
+    hub: 'Europe Remote',
+    focus: 'B2B Engineering Portals & Industrial Software',
+    timezone: 'CET Overlap',
   },
 ];
 
@@ -236,60 +293,6 @@ const HIGHLIGHT_TECH_ROWS = [
   ],
 ];
 
-function CaseStudyMockup({ title }: { title: string }) {
-  return (
-    <div className="relative aspect-[16/10] w-full rounded-2xl border border-white/10 bg-[#07090f] overflow-hidden p-4 sm:p-6 flex flex-col justify-between select-none">
-      <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-[#0052ff]/25 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-[#00f0ff]/15 blur-3xl pointer-events-none" />
-
-      <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-3">
-        <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-rose-400/75" />
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-400/75" />
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/75" />
-        </div>
-        <div className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[9px] font-mono text-white/50">
-          https://{title.toLowerCase().replace(/\s+/g, '-')}.aptech.app
-        </div>
-        <span className="w-2 h-2 rounded-full bg-[#00f0ff] animate-pulse" />
-      </div>
-
-      <div className="relative z-10 grid grid-cols-12 gap-3 flex-1 pt-4">
-        <div className="col-span-4 rounded-xl bg-white/[0.03] border border-white/5 p-3 flex flex-col justify-between">
-          <div className="space-y-2">
-            <div className="h-2.5 w-16 rounded bg-[#00f0ff]/45" />
-            <div className="h-2 w-full rounded bg-white/10" />
-            <div className="h-2 w-4/5 rounded bg-white/10" />
-          </div>
-          <div className="space-y-2 pt-3">
-            <div className="h-7 rounded-lg bg-[#0052ff]/25 border border-[#00f0ff]/25" />
-            <div className="h-7 rounded-lg bg-white/[0.03] border border-white/5" />
-          </div>
-        </div>
-        <div className="col-span-8 rounded-xl bg-white/[0.03] border border-white/5 p-4 flex flex-col justify-between">
-          <div className="flex justify-between items-center mb-2">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#00f0ff]">
-              Live System Telemetry
-            </span>
-            <span className="text-[9px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
-              Production Ready
-            </span>
-          </div>
-          <div className="flex-1 flex items-end gap-2 pt-2">
-            {[42, 65, 53, 88, 70, 95, 78, 92, 85, 98].map((h, i) => (
-              <div
-                key={i}
-                style={{ height: `${h}%` }}
-                className="flex-1 rounded-t-md bg-gradient-to-t from-[#0052ff]/70 to-[#00f0ff]/90"
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function HomePage() {
   const [projects, setProjects] = useState<any[]>([]);
   const [pricing, setPricing] = useState<any[]>([]);
@@ -301,24 +304,44 @@ export default function HomePage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
   const [mobileTechIdx, setMobileTechIdx] = useState(0);
+  const [activeCountryIdx, setActiveCountryIdx] = useState(0);
 
-  // News ticker state (Accenture Flickity-style)
   const [newsIndex, setNewsIndex] = useState(0);
   const [newsPlaying, setNewsPlaying] = useState(true);
 
-  // Refs for Accenture-style scroll choreography
+  // Scroll-linked refs powered natively by Framer Motion (works identically on iOS, Android, and Desktop)
   const pillarsStageRef = useRef<HTMLDivElement>(null);
-  const careersPinRef = useRef<HTMLDivElement>(null);
-  const careersMediaRef = useRef<HTMLDivElement>(null);
-  const careersTextRef = useRef<HTMLDivElement>(null);
+  const mobilePillarsRef = useRef<HTMLDivElement>(null);
+  const careersScrollRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress: pillarsProgress } = useScroll({
     target: pillarsStageRef,
     offset: ['start end', 'end start'],
   });
-  const card1Y = useTransform(pillarsProgress, [0, 1], [140, -180]);
-  const card2Y = useTransform(pillarsProgress, [0, 1], [240, -240]);
-  const card3Y = useTransform(pillarsProgress, [0, 1], [320, -160]);
+  const smoothPillarsProgress = useSpring(pillarsProgress, { stiffness: 120, damping: 26, mass: 0.4 });
+  const card1Y = useTransform(smoothPillarsProgress, [0, 1], [120, -160]);
+  const card2Y = useTransform(smoothPillarsProgress, [0, 1], [220, -220]);
+  const card3Y = useTransform(smoothPillarsProgress, [0, 1], [300, -140]);
+
+  const { scrollYProgress: mobilePillarsProgress } = useScroll({
+    target: mobilePillarsRef,
+    offset: ['start end', 'end start'],
+  });
+  const smoothMobilePillars = useSpring(mobilePillarsProgress, { stiffness: 140, damping: 24, mass: 0.3 });
+  const mobCard1Y = useTransform(smoothMobilePillars, [0, 0.5, 1], [28, 0, -18]);
+  const mobCard2Y = useTransform(smoothMobilePillars, [0, 0.5, 1], [44, 0, -24]);
+  const mobCard3Y = useTransform(smoothMobilePillars, [0, 0.5, 1], [60, 0, -30]);
+  const mobCard1Scale = useTransform(smoothMobilePillars, [0, 0.45, 1], [0.94, 1, 0.98]);
+
+  const { scrollYProgress: careersScrollProgress } = useScroll({
+    target: careersScrollRef,
+    offset: ['start end', 'center center'],
+  });
+  const smoothCareersProgress = useSpring(careersScrollProgress, { stiffness: 120, damping: 24, mass: 0.35 });
+  const careersMediaScale = useTransform(smoothCareersProgress, [0, 1], [0.88, 1]);
+  const careersMediaOpacity = useTransform(smoothCareersProgress, [0, 0.6], [0.65, 1]);
+  const careersTextY = useTransform(smoothCareersProgress, [0, 1], [36, 0]);
+  const careersTextOpacity = useTransform(smoothCareersProgress, [0.15, 0.9], [0.35, 1]);
 
   useEffect(() => {
     async function loadData() {
@@ -349,7 +372,6 @@ export default function HomePage() {
     loadData();
   }, []);
 
-  // Auto-advance News Carousel (5000ms)
   useEffect(() => {
     if (!newsPlaying) return;
     const timer = setInterval(() => {
@@ -358,87 +380,11 @@ export default function HomePage() {
     return () => clearInterval(timer);
   }, [newsPlaying]);
 
-  // Auto-glide mobile Tech Matrix highlight every 1800ms
   useEffect(() => {
     const timer = setInterval(() => {
       setMobileTechIdx((prev) => (prev + 1) % HIGHLIGHT_TECH_ROWS.flat().length);
     }, 1800);
     return () => clearInterval(timer);
-  }, []);
-
-  // GSAP ScrollTrigger Pin & Scale for Careers / Studio Culture Section (Desktop + Mobile)
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const mm = gsap.matchMedia();
-
-    mm.add('(min-width: 1024px)', () => {
-      const container = careersPinRef.current;
-      const media = careersMediaRef.current;
-      const text = careersTextRef.current;
-      if (!container || !media || !text) return;
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: container,
-          start: 'top 15%',
-          end: '+=650',
-          scrub: 1,
-          pin: true,
-        },
-      });
-
-      tl.fromTo(
-        media,
-        { width: '100%', scale: 1.04 },
-        { width: '50%', scale: 1, duration: 1, ease: 'power2.out' }
-      ).fromTo(
-        text,
-        { opacity: 0, x: 40 },
-        { opacity: 1, x: 0, duration: 0.8, ease: 'power2.out' },
-        '-=0.55'
-      );
-    });
-
-    mm.add('(max-width: 1023px)', () => {
-      const container = careersPinRef.current;
-      const media = careersMediaRef.current;
-      const text = careersTextRef.current;
-      if (!container || !media || !text) return;
-
-      gsap.fromTo(
-        media,
-        { scale: 0.92, opacity: 0.7 },
-        {
-          scale: 1,
-          opacity: 1,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: container,
-            start: 'top 85%',
-            end: 'top 35%',
-            scrub: 0.8,
-          },
-        }
-      );
-
-      gsap.fromTo(
-        text,
-        { y: 28, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: text,
-            start: 'top 88%',
-            toggleActions: 'play none none reverse',
-          },
-        }
-      );
-    });
-
-    return () => mm.revert();
   }, []);
 
   const spotlightPrimary = projects[0] || FALLBACK_PROJECTS[0];
@@ -449,22 +395,28 @@ export default function HomePage() {
   ].slice(0, 4);
 
   return (
-    <div className="relative w-full overflow-x-hidden bg-[#000000]">
+    <div className="relative w-full overflow-x-clip bg-[#000000]">
       {/* ============================================================ */}
       {/* 1. ACCENTURE-STYLE KINETIC HERO SECTION                      */}
       {/* ============================================================ */}
       <section className="relative min-h-[88vh] flex flex-col justify-center px-5 sm:px-8 lg:px-12 pt-28 pb-20 overflow-hidden bg-[#000000]">
-        {/* Animated Light Rays + Particle Network */}
+        {/* Ambient AI Core Photo Layer */}
+        <img
+          src="/images/ai-abstract.jpg"
+          alt="AP Technologies 3D Neural Glass Artwork"
+          className="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-screen pointer-events-none select-none z-0"
+        />
+
         {!motionPaused && (
           <>
-            <div className="absolute inset-0 pointer-events-none select-none z-0 opacity-65">
+            <div className="absolute inset-0 pointer-events-none select-none z-0 opacity-60">
               <LightLines
                 gradientFrom="#0052ff"
                 gradientTo="#00f0ff"
                 lightColor="#00f0ff"
                 lineColor="#ffffff"
-                linesOpacity={0.045}
-                lightsOpacity={0.6}
+                linesOpacity={0.04}
+                lightsOpacity={0.55}
                 speedMultiplier={0.9}
               />
             </div>
@@ -472,26 +424,23 @@ export default function HomePage() {
           </>
         )}
 
-        {/* Ambient Glows */}
         <div className="absolute top-[15%] left-[8%] w-[300px] sm:w-[440px] h-[300px] sm:h-[440px] rounded-full bg-[#0052ff]/16 blur-[130px] pointer-events-none z-0" />
         <div className="absolute bottom-[10%] right-[10%] w-[280px] sm:w-[400px] h-[280px] sm:h-[400px] rounded-full bg-[#00f0ff]/14 blur-[130px] pointer-events-none z-0" />
         <div className="bg-grid-glow" />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full">
-          {/* Top Eyebrow */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#00f0ff]/25 bg-white/[0.03] backdrop-blur-md mb-8"
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#00f0ff]/25 bg-black/50 backdrop-blur-md mb-8"
           >
             <span className="w-2 h-2 rounded-full bg-[#00f0ff] animate-pulse" />
-            <span className="text-[10px] tracking-[0.22em] font-display font-bold uppercase text-white/80">
+            <span className="text-[10px] tracking-[0.2em] font-display font-bold uppercase text-white/85">
               AP Technologies • Rajkot, Gujarat • Global Delivery
             </span>
           </motion.div>
 
-          {/* Editorial Split Display Lockup */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
             <div className="lg:col-span-8">
               <motion.h1
@@ -503,7 +452,6 @@ export default function HomePage() {
                 Together We <br />
                 <span className="inline-flex items-center gap-2 sm:gap-3">
                   <span>Rein</span>
-                  {/* Signature Accenture-style geometric chevron glyph integrated into typography */}
                   <svg
                     viewBox="0 0 36 42"
                     className="w-7 h-9 sm:w-11 sm:h-13 md:w-14 md:h-16 inline-block text-[#00f0ff] drop-shadow-[0_0_18px_rgba(0,240,255,0.55)]"
@@ -530,9 +478,9 @@ export default function HomePage() {
                 <span className="text-accent-gradient">Digital Growth.</span>
               </motion.h1>
 
-              <div className="mt-6 flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-display uppercase tracking-widest text-white/60">
+              <div className="mt-6 flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-display uppercase tracking-widest text-white/65">
                 <span>Engineering</span>
-                <span className="inline-flex items-center px-3 py-1 rounded-lg bg-[#0052ff]/15 border border-[#00f0ff]/30">
+                <span className="inline-flex items-center px-3 py-1 rounded-lg bg-[#0052ff]/20 border border-[#00f0ff]/35 backdrop-blur-md">
                   <FlipFadeText
                     words={['SAAS PLATFORMS', 'WEB APPS', 'AI SYSTEMS', 'CUSTOM CRMS']}
                     interval={2500}
@@ -542,7 +490,6 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Editorial Rail (Accenture Purple-bar equivalent in Electric Blue -> Cyan) */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -553,7 +500,7 @@ export default function HomePage() {
               <h2 className="text-lg sm:text-xl font-bold font-display text-white mb-3 tracking-tight">
                 Shaping tomorrow&apos;s software, today.
               </h2>
-              <p className="text-white/60 text-xs sm:text-[13px] leading-relaxed font-light mb-7">
+              <p className="text-white/65 text-xs sm:text-[13px] leading-relaxed font-light mb-7">
                 We design and develop custom websites, AI-powered solutions, SaaS platforms, and enterprise software that deliver measurable business value.
               </p>
 
@@ -569,7 +516,7 @@ export default function HomePage() {
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 text-[11px] uppercase font-bold tracking-wider border border-white/15 hover:border-[#00f0ff]/45 text-white hover:text-[#00f0ff] px-6 py-3.5 rounded-xl bg-white/[0.03] transition-all"
+                  className="inline-flex items-center justify-center gap-2 text-[11px] uppercase font-bold tracking-wider border border-white/20 hover:border-[#00f0ff]/45 text-white hover:text-[#00f0ff] px-6 py-3.5 rounded-xl bg-black/40 backdrop-blur-md transition-all"
                 >
                   Book Free Consultation
                 </Link>
@@ -578,13 +525,12 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Accessible Motion Pause/Play Toggle (Flow-safe on mobile, bottom-left on desktop) */}
         <div className="max-w-7xl mx-auto w-full mt-10 lg:mt-0">
           <button
             type="button"
             onClick={() => setMotionPaused((prev) => !prev)}
             aria-label={motionPaused ? 'Play background animation' : 'Pause background animation'}
-            className="lg:absolute lg:bottom-6 lg:left-12 z-20 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-[10px] uppercase tracking-wider font-mono text-white/70 hover:text-white transition-colors cursor-pointer"
+            className="lg:absolute lg:bottom-6 lg:left-12 z-20 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-[10px] uppercase tracking-wider font-mono text-white/75 hover:text-white transition-colors cursor-pointer"
           >
             {motionPaused ? <Play className="w-3 h-3 text-[#00f0ff]" /> : <Pause className="w-3 h-3 text-[#00f0ff]" />}
             <span>{motionPaused ? 'Play Motion' : 'Pause Motion'}</span>
@@ -593,7 +539,7 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 2. 4x2 EDITORIAL CAPABILITIES GRID (Delayed Hover Blur Card) */}
+      {/* 2. 4x2 EDITORIAL CAPABILITIES GRID (With Real Photos)        */}
       {/* ============================================================ */}
       <section className="max-w-7xl mx-auto px-5 sm:px-6 py-20 sm:py-24 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-12">
@@ -620,26 +566,31 @@ export default function HomePage() {
             return (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: (idx % 4) * 0.06 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.45, delay: (idx % 4) * 0.05 }}
                 whileTap={{ scale: 0.985 }}
               >
                 <Link
                   href={tile.href}
-                  className={`group relative min-h-[240px] sm:h-[310px] rounded-2xl overflow-hidden border transition-all duration-300 flex flex-col justify-between p-6 ${
+                  className={`group relative min-h-[250px] sm:h-[315px] rounded-2xl overflow-hidden border transition-all duration-300 flex flex-col justify-between p-6 ${
                     isLight
                       ? 'bg-[#f4f6fa] border-white/20 text-[#050505]'
-                      : `bg-gradient-to-br ${tile.accent} border-white/10 text-white`
+                      : 'bg-[#070a12] border-white/10 text-white'
                   }`}
                 >
-                  {/* Decorative geometric grid accent on front face */}
-                  <div
-                    className={`absolute -bottom-8 -right-8 w-36 h-36 rounded-full blur-2xl pointer-events-none transition-transform duration-500 group-hover:scale-125 ${
-                      isLight ? 'bg-[#0052ff]/15' : 'bg-[#00f0ff]/15'
-                    }`}
-                  />
+                  {/* Real Photographic Backdrop on Dark Tiles */}
+                  {!isLight && tile.image && (
+                    <>
+                      <img
+                        src={tile.image}
+                        alt={tile.title}
+                        className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-105 transition-transform duration-500 pointer-events-none"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#03050a] via-[#03050a]/75 to-[#03050a]/45 pointer-events-none" />
+                    </>
+                  )}
 
                   {/* Front Face */}
                   <div className="relative z-10 transition-all duration-300 lg:group-hover:opacity-15 lg:group-hover:blur-[2px]">
@@ -655,7 +606,7 @@ export default function HomePage() {
                     </h3>
                     <p
                       className={`lg:hidden mt-3 text-[11.5px] leading-relaxed line-clamp-2 ${
-                        isLight ? 'text-black/70' : 'text-white/65'
+                        isLight ? 'text-black/75' : 'text-white/75'
                       }`}
                     >
                       {tile.summary}
@@ -663,7 +614,7 @@ export default function HomePage() {
                   </div>
 
                   <div className="relative z-10 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider transition-opacity duration-300 lg:group-hover:opacity-0 mt-4">
-                    <span className={isLight ? 'text-black/50' : 'text-white/50'}>0{idx + 1}</span>
+                    <span className={isLight ? 'text-black/50' : 'text-white/60'}>0{idx + 1}</span>
                     <span className={`hidden lg:inline ${isLight ? 'text-[#0052ff]' : 'text-[#00f0ff]'}`}>
                       Hover to expand
                     </span>
@@ -673,16 +624,12 @@ export default function HomePage() {
                   </div>
 
                   {/* Accenture-style Desktop Hover Card-Back Scrim Reveal */}
-                  <div
-                    className={`hidden lg:flex absolute inset-0 z-20 p-6 flex-col justify-between opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 backdrop-blur-md ${
-                      isLight ? 'bg-[#060913]/95 text-white' : 'bg-[#050811]/92 text-white'
-                    }`}
-                  >
+                  <div className="hidden lg:flex absolute inset-0 z-20 p-6 flex-col justify-between opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 backdrop-blur-md bg-[#050811]/92 text-white">
                     <div>
                       <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-[#00f0ff] block mb-2.5">
                         {tile.tag}
                       </span>
-                      <p className="text-xs leading-relaxed text-white/80 font-light">{tile.summary}</p>
+                      <p className="text-xs leading-relaxed text-white/85 font-light">{tile.summary}</p>
                     </div>
                     <div className="flex items-center justify-end gap-2 text-[10px] font-bold uppercase tracking-wider text-[#00f0ff]">
                       <span>Expand</span>
@@ -699,41 +646,48 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 3. 50/50 LEADERSHIP QUOTE BLOCK (#000000 Gallery Split)      */}
+      {/* 3. 50/50 LEADERSHIP QUOTE BLOCK (Real Founder Studio Photo)  */}
       {/* ============================================================ */}
       <section className="border-y border-white/8 bg-[#000000] py-20 sm:py-24 relative z-10">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left 50%: Founder Editorial Card */}
+          {/* Left 50%: Photorealistic Founder Portrait Card */}
           <div className="lg:col-span-5">
-            <div className="relative rounded-3xl border border-white/10 bg-gradient-to-br from-[#0c1222] via-[#05070d] to-[#08090f] p-8 sm:p-10 overflow-hidden">
-              <BorderBeam size={180} duration={10} colorFrom="#0052ff" colorTo="#00f0ff" />
-              <div className="relative z-10 flex flex-col justify-between min-h-[240px]">
-                <div className="flex items-center justify-between">
-                  <img
-                    src="/logo.jpg"
-                    alt="AP Technologies"
-                    className="w-12 h-12 rounded-full border border-white/15"
-                  />
-                  <span className="text-[9px] font-mono uppercase tracking-widest text-[#00f0ff] px-3 py-1 rounded-full bg-[#0052ff]/15 border border-[#00f0ff]/25">
-                    Founder Led Studio
-                  </span>
-                </div>
-                <div className="mt-10">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0052ff] to-[#00f0ff] flex items-center justify-center text-white text-2xl font-black font-display mb-4 shadow-[0_0_25px_rgba(0,82,255,0.4)]">
-                    AT
-                  </div>
-                  <h4 className="text-lg font-bold text-white uppercase tracking-wider font-display">
-                    Akshat Tarapara
-                  </h4>
-                  <p className="text-[11px] text-[#00f0ff] uppercase tracking-widest mt-0.5">
-                    Founder &amp; CEO • AP Technologies
-                  </p>
-                </div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.5 }}
+              className="relative rounded-3xl border border-white/10 bg-[#05070d] overflow-hidden aspect-[4/3] shadow-2xl"
+            >
+              <BorderBeam size={190} duration={10} colorFrom="#0052ff" colorTo="#00f0ff" />
+              <img
+                src="/images/founder-office.jpg"
+                alt="Akshat Tarapara - Founder & CEO, AP Technologies"
+                className="w-full h-full object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+              <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
+                <img
+                  src="/logo.jpg"
+                  alt="AP Technologies"
+                  className="w-9 h-9 rounded-full border border-white/25"
+                />
+                <span className="text-[9px] font-mono uppercase tracking-widest text-[#00f0ff] px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-[#00f0ff]/30">
+                  Founder &amp; CEO
+                </span>
               </div>
-            </div>
+              <div className="absolute bottom-5 left-5 right-5 z-10">
+                <h4 className="text-lg font-bold text-white uppercase tracking-wider font-display">
+                  Akshat Tarapara
+                </h4>
+                <p className="text-[11px] text-[#00f0ff] uppercase tracking-widest mt-0.5">
+                  AP Technologies • Rajkot, Gujarat
+                </p>
+              </div>
+            </motion.div>
           </div>
 
-          {/* Right 50%: Large Quote Typography */}
+          {/* Right 50%: Large Editorial Quote */}
           <div className="lg:col-span-7 space-y-6">
             <span className="text-[#00f0ff] text-[10px] font-mono uppercase tracking-[0.25em] block">
               Leadership Perspective
@@ -742,7 +696,7 @@ export default function HomePage() {
               “Technology should never feel like a generic template. We engineer fast, secure, and bespoke digital products built around human clarity and measurable business growth.”
             </blockquote>
             <div className="pt-2 flex flex-wrap items-center gap-6">
-              <span className="text-xs text-white/50">Akshat Tarapara — Rajkot, Gujarat</span>
+              <span className="text-xs text-white/50">Akshat Tarapara — Founder &amp; CEO</span>
               <Link000
                 href="/about"
                 className="text-[10px] uppercase font-bold tracking-wider text-[#00f0ff] hover:text-white inline-flex items-center gap-1.5 pb-0.5"
@@ -756,7 +710,7 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 4. CASE STUDY SPOTLIGHT (Asymmetric 8:3 Split + Sticky Rail) */}
+      {/* 4. CASE STUDY SPOTLIGHT (Real UI Product Mockup Photography) */}
       {/* ============================================================ */}
       <section className="max-w-7xl mx-auto px-5 sm:px-6 py-20 sm:py-24 relative z-10">
         <div className="mb-12">
@@ -769,9 +723,19 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left 8 Columns: Flagship Case Study */}
-          <div className="lg:col-span-8 glass-card p-6 sm:p-8 rounded-3xl border border-white/10">
-            <CaseStudyMockup title={spotlightPrimary.title} />
+          {/* Left 8 Columns: Flagship Case Study with Photorealistic Mockup */}
+          <div className="lg:col-span-8 glass-card p-5 sm:p-8 rounded-3xl border border-white/10">
+            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/10 bg-[#05070d]">
+              <img
+                src={spotlightPrimary.coverImage || '/images/case-healthtech.jpg'}
+                alt={spotlightPrimary.title}
+                className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500"
+              />
+              <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#00f0ff]/30 text-[9px] font-mono uppercase text-[#00f0ff]">
+                Flagship Architecture
+              </div>
+            </div>
+
             <div className="mt-6">
               <span className="text-[#00f0ff] text-[10px] font-mono uppercase tracking-widest block mb-2">
                 {spotlightPrimary.category}
@@ -806,11 +770,28 @@ export default function HomePage() {
 
           {/* Right 4 Columns (Sticky Rail): Secondary Spotlights + Live Demos */}
           <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+            <div className="relative aspect-[16/9] rounded-2xl overflow-hidden border border-white/10">
+              <img
+                src="/images/case-proptech.jpg"
+                alt="3D Spatial PropTech Architecture"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
+              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-white">
+                  3D PropTech &amp; Spatial UI
+                </span>
+                <Link href="/portfolio/real-estate-platform" className="text-[9px] text-[#00f0ff] uppercase font-bold">
+                  View →
+                </Link>
+              </div>
+            </div>
+
             {spotlightSecondary.map((item, idx) => (
               <Link
                 key={idx}
                 href={`/portfolio/${item.slug}`}
-                className="group block glass p-5 rounded-2xl border border-white/8 hover:border-[#00f0ff]/35 transition-all"
+                className="group block glass p-4 rounded-2xl border border-white/8 hover:border-[#00f0ff]/35 transition-all"
               >
                 <span className="text-[9px] font-mono uppercase tracking-wider text-[#00f0ff] block mb-1">
                   {item.category}
@@ -855,14 +836,74 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 5. SCROLL-CHOREOGRAPHED FLOATING PILLARS STAGE (Parallax)    */}
+      {/* 5. GLOBAL CLIENT FOOTPRINT (Countries We Work With)          */}
+      {/* ============================================================ */}
+      <section className="border-t border-white/5 bg-[#020307] py-20 sm:py-24 relative z-10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+            <div>
+              <span className="text-[#00f0ff] text-[10px] tracking-[0.25em] font-display font-bold uppercase block mb-2">
+                Worldwide Collaboration
+              </span>
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold font-display text-white uppercase tracking-tight">
+                Countries &amp; Clients We Serve
+              </h2>
+            </div>
+            <p className="text-white/50 text-xs sm:text-[13px] max-w-md font-light">
+              Based in Rajkot, India — partnering seamlessly with founders, startups, and enterprises across global time zones.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {CLIENT_COUNTRIES.map((country, idx) => {
+              const isSelected = activeCountryIdx === idx;
+              return (
+                <motion.button
+                  key={country.code}
+                  type="button"
+                  onClick={() => setActiveCountryIdx(idx)}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{ duration: 0.35, delay: (idx % 4) * 0.05 }}
+                  whileTap={{ scale: 0.98 }}
+                  className={`text-left p-6 rounded-2xl border transition-all cursor-pointer relative overflow-hidden ${
+                    isSelected
+                      ? 'bg-[#081022] border-[#00f0ff]/45 shadow-[0_0_25px_rgba(0,240,255,0.1)]'
+                      : 'bg-white/[0.02] border-white/8 hover:border-white/20'
+                  }`}
+                >
+                  {isSelected && <BorderBeam size={120} duration={8} colorFrom="#0052ff" colorTo="#00f0ff" />}
+                  <div className="relative z-10 flex items-center justify-between mb-4">
+                    <span className="px-2.5 py-1 rounded-lg bg-[#0052ff]/20 border border-[#00f0ff]/30 text-[#00f0ff] font-mono text-[10px] font-bold tracking-widest">
+                      {country.code}
+                    </span>
+                    <span className="text-[9px] font-mono text-white/45 uppercase">{country.timezone}</span>
+                  </div>
+                  <h3 className="relative z-10 text-base font-bold text-white font-display uppercase tracking-wide">
+                    {country.name}
+                  </h3>
+                  <p className="relative z-10 text-[10px] text-[#00f0ff] uppercase tracking-wider mt-0.5 mb-3">
+                    {country.hub}
+                  </p>
+                  <p className="relative z-10 text-[11px] text-white/55 leading-relaxed font-light">
+                    {country.focus}
+                  </p>
+                </motion.button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 6. SCROLL-CHOREOGRAPHED FLOATING PILLARS (Desktop & Mobile!) */}
       {/* ============================================================ */}
       <section
         ref={pillarsStageRef}
-        className="relative border-t border-white/5 bg-[#030408] py-20 md:py-0 md:min-h-[1250px] overflow-hidden z-10"
+        className="relative border-t border-white/5 bg-[#030408] py-20 md:py-0 md:min-h-[1200px] overflow-x-clip z-10"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-6 md:h-full">
-          {/* Pinned Centered Display Heading on Desktop */}
           <div className="md:sticky md:top-0 md:h-[75vh] flex flex-col items-center justify-center text-center pointer-events-none mb-12 md:mb-0">
             <span className="text-[#00f0ff] text-[10px] tracking-[0.3em] font-display font-bold uppercase block mb-3">
               Why Businesses Choose Us
@@ -873,11 +914,11 @@ export default function HomePage() {
             </h2>
           </div>
 
-          {/* 3 Staggered Parallax Jewel-Tone Cards (Desktop Parallax / Mobile Stack) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:relative md:-mt-40 pb-12 md:pb-24">
+          {/* Desktop Scroll-Linked Parallax Cards */}
+          <div className="hidden md:grid grid-cols-3 gap-6 relative -mt-40 pb-24">
             <motion.div
               style={{ y: card1Y }}
-              className="hidden md:flex flex-col justify-between p-8 rounded-3xl bg-gradient-to-br from-[#0052ff] to-[#003199] text-white min-h-[320px] shadow-[0_25px_60px_rgba(0,82,255,0.3)] border border-white/15 relative overflow-hidden group"
+              className="flex flex-col justify-between p-8 rounded-3xl bg-gradient-to-br from-[#0052ff] to-[#003199] text-white min-h-[320px] shadow-[0_25px_60px_rgba(0,82,255,0.3)] border border-white/15 relative overflow-hidden"
             >
               <svg className="absolute -right-10 -bottom-10 w-44 h-44 text-white/10" viewBox="0 0 100 100" fill="none">
                 <circle cx="50" cy="50" r="42" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" />
@@ -891,7 +932,7 @@ export default function HomePage() {
                   Bespoke UI/UX &amp; Motion Systems
                 </h3>
                 <p className="text-xs text-white/80 leading-relaxed font-light">
-                  Zero cookie-cutter templates. Handcrafted typography, Framer Motion, and GSAP choreography that convert visitors.
+                  Zero cookie-cutter templates. Handcrafted typography, Framer Motion, and interactive layouts that convert visitors.
                 </p>
               </div>
               <Link href="/services" className="text-[10px] uppercase font-bold tracking-wider inline-flex items-center gap-1.5 mt-6">
@@ -901,7 +942,7 @@ export default function HomePage() {
 
             <motion.div
               style={{ y: card2Y }}
-              className="hidden md:flex flex-col justify-between p-8 rounded-3xl bg-gradient-to-br from-[#0891b2] to-[#0e7490] text-white min-h-[320px] shadow-[0_25px_60px_rgba(8,145,178,0.28)] border border-white/15 relative overflow-hidden md:mt-24"
+              className="flex flex-col justify-between p-8 rounded-3xl bg-gradient-to-br from-[#0891b2] to-[#0e7490] text-white min-h-[320px] shadow-[0_25px_60px_rgba(8,145,178,0.28)] border border-white/15 relative overflow-hidden mt-24"
             >
               <svg className="absolute -right-8 -bottom-8 w-44 h-44 text-white/10" viewBox="0 0 100 100" fill="none">
                 <rect x="18" y="18" width="64" height="64" rx="12" stroke="currentColor" strokeWidth="1.5" />
@@ -925,7 +966,7 @@ export default function HomePage() {
 
             <motion.div
               style={{ y: card3Y }}
-              className="hidden md:flex flex-col justify-between p-8 rounded-3xl bg-gradient-to-br from-[#4338ca] to-[#312e81] text-white min-h-[320px] shadow-[0_25px_60px_rgba(67,56,202,0.3)] border border-white/15 relative overflow-hidden md:mt-12"
+              className="flex flex-col justify-between p-8 rounded-3xl bg-gradient-to-br from-[#4338ca] to-[#312e81] text-white min-h-[320px] shadow-[0_25px_60px_rgba(67,56,202,0.3)] border border-white/15 relative overflow-hidden mt-12"
             >
               <svg className="absolute -right-8 -bottom-8 w-44 h-44 text-white/10" viewBox="0 0 100 100" fill="none">
                 <polygon points="50,10 90,85 10,85" stroke="currentColor" strokeWidth="1.5" />
@@ -945,100 +986,104 @@ export default function HomePage() {
                 View Pricing <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </motion.div>
+          </div>
 
-            {/* Mobile Animated Jewel-Tone Cards (Full Motion Parity) */}
-            <div className="md:hidden space-y-5">
-              {[
-                {
-                  num: 'Pillar 01',
-                  title: 'Bespoke UI/UX & Motion Systems',
-                  desc: 'Zero cookie-cutter templates. Handcrafted typography, Framer Motion, and GSAP choreography that convert visitors.',
-                  bg: 'from-[#0052ff] to-[#003199]',
-                  href: '/services',
-                  cta: 'Explore Craft',
-                },
-                {
-                  num: 'Pillar 02',
-                  title: 'Hardened Full-Stack Scale',
-                  desc: 'Next.js 15, Node.js, PostgreSQL, and Prisma ORM with JWT security, rate limiting, and 95+ Lighthouse targets.',
-                  bg: 'from-[#0891b2] to-[#0e7490]',
-                  href: '/process',
-                  cta: 'View 9-Stage Process',
-                },
-                {
-                  num: 'Pillar 03',
-                  title: '100% Ownership & Clear INR Pricing',
-                  desc: 'Direct Founder oversight, clean source-code handover, and clear milestone pricing starting at ₹14,999.',
-                  bg: 'from-[#4338ca] to-[#312e81]',
-                  href: '/pricing',
-                  cta: 'View Pricing',
-                },
-              ].map((c, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 36, scale: 0.96 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  whileTap={{ scale: 0.985 }}
-                  className={`p-7 rounded-3xl bg-gradient-to-br ${c.bg} text-white border border-white/15 relative overflow-hidden shadow-xl`}
-                >
-                  <svg className="absolute -right-8 -bottom-8 w-36 h-36 text-white/10 pointer-events-none" viewBox="0 0 100 100" fill="none">
-                    <circle cx="50" cy="50" r="40" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" />
-                    <circle cx="50" cy="50" r="24" stroke="currentColor" strokeWidth="1.5" />
-                  </svg>
-                  <span className="text-[9px] font-mono uppercase tracking-widest text-white/75 block mb-2">
-                    {c.num}
-                  </span>
-                  <h3 className="text-xl font-bold font-display mb-2.5 leading-snug">{c.title}</h3>
-                  <p className="text-xs text-white/85 font-light leading-relaxed mb-5">{c.desc}</p>
-                  <Link
-                    href={c.href}
-                    className="text-[10px] uppercase font-bold tracking-wider inline-flex items-center gap-1.5 text-white"
-                  >
-                    {c.cta} <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
+          {/* Mobile Active Scroll-Linked Parallax Cards (Framer Motion useScroll + useSpring) */}
+          <div ref={mobilePillarsRef} className="md:hidden space-y-5 pb-6">
+            <motion.div
+              style={{ y: mobCard1Y, scale: mobCard1Scale }}
+              className="p-7 rounded-3xl bg-gradient-to-br from-[#0052ff] to-[#003199] text-white border border-white/15 relative overflow-hidden shadow-xl will-change-transform"
+            >
+              <svg className="absolute -right-8 -bottom-8 w-36 h-36 text-white/10 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" />
+                <circle cx="50" cy="50" r="24" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+              <span className="text-[9px] font-mono uppercase tracking-widest text-white/75 block mb-2">Pillar 01</span>
+              <h3 className="text-xl font-bold font-display mb-2.5 leading-snug">Bespoke UI/UX &amp; Motion Systems</h3>
+              <p className="text-xs text-white/85 font-light leading-relaxed mb-5">
+                Zero cookie-cutter templates. Handcrafted typography, Framer Motion, and interactive layouts that convert visitors.
+              </p>
+              <Link href="/services" className="text-[10px] uppercase font-bold tracking-wider inline-flex items-center gap-1.5 text-white">
+                Explore Craft <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </motion.div>
+
+            <motion.div
+              style={{ y: mobCard2Y }}
+              className="p-7 rounded-3xl bg-gradient-to-br from-[#0891b2] to-[#0e7490] text-white border border-white/15 relative overflow-hidden shadow-xl will-change-transform"
+            >
+              <svg className="absolute -right-8 -bottom-8 w-36 h-36 text-white/10 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <rect x="18" y="18" width="64" height="64" rx="12" stroke="currentColor" strokeWidth="1.5" />
+                <path d="M18 50H82M50 18V82" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+              <span className="text-[9px] font-mono uppercase tracking-widest text-white/75 block mb-2">Pillar 02</span>
+              <h3 className="text-xl font-bold font-display mb-2.5 leading-snug">Hardened Full-Stack Scale</h3>
+              <p className="text-xs text-white/85 font-light leading-relaxed mb-5">
+                Next.js 15, Node.js, PostgreSQL, and Prisma ORM with JWT security, rate limiting, and 95+ Lighthouse targets.
+              </p>
+              <Link href="/process" className="text-[10px] uppercase font-bold tracking-wider inline-flex items-center gap-1.5 text-white">
+                View 9-Stage Process <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </motion.div>
+
+            <motion.div
+              style={{ y: mobCard3Y }}
+              className="p-7 rounded-3xl bg-gradient-to-br from-[#4338ca] to-[#312e81] text-white border border-white/15 relative overflow-hidden shadow-xl will-change-transform"
+            >
+              <svg className="absolute -right-8 -bottom-8 w-36 h-36 text-white/10 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <polygon points="50,10 90,85 10,85" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+              <span className="text-[9px] font-mono uppercase tracking-widest text-white/75 block mb-2">Pillar 03</span>
+              <h3 className="text-xl font-bold font-display mb-2.5 leading-snug">100% Ownership &amp; Clear INR Pricing</h3>
+              <p className="text-xs text-white/85 font-light leading-relaxed mb-5">
+                Direct Founder oversight, clean source-code handover, and clear milestone pricing starting at ₹14,999.
+              </p>
+              <Link href="/pricing" className="text-[10px] uppercase font-bold tracking-wider inline-flex items-center gap-1.5 text-white">
+                View Pricing <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* ============================================================ */}
-      {/* 6. GSAP SCROLLTRIGGER PIN & SCALE CAREERS / CULTURE SECTION  */}
+      {/* 7. SCROLL-LINKED STUDIO CULTURE & CAREERS (Real Studio Photo)*/}
       {/* ============================================================ */}
-      <section className="border-t border-white/5 bg-[#000000] py-16 lg:py-24 relative z-10 overflow-hidden">
-        <div
-          ref={careersPinRef}
-          className="max-w-7xl mx-auto px-5 sm:px-6 flex flex-col lg:flex-row items-center gap-10 lg:gap-12"
-        >
-          {/* Left Scaling Media Frame */}
-          <div
-            ref={careersMediaRef}
-            className="w-full lg:w-1/2 rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-[#0c162d] via-[#050811] to-[#06151c] p-8 sm:p-12 min-h-[300px] sm:min-h-[360px] flex flex-col justify-between relative shrink-0"
+      <section ref={careersScrollRef} className="border-t border-white/5 bg-[#000000] py-20 lg:py-24 relative z-10 overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
+          {/* Left Scroll-Scaling Studio Photography Card */}
+          <motion.div
+            style={{ scale: careersMediaScale, opacity: careersMediaOpacity }}
+            className="w-full lg:w-1/2 rounded-3xl overflow-hidden border border-white/10 bg-[#050811] aspect-[16/10] relative shrink-0 shadow-2xl will-change-transform"
           >
-            <div className="absolute inset-0 bg-grid-glow opacity-50" />
-            <div className="relative z-10 flex justify-between items-center">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#00f0ff]">
+            <img
+              src="/images/studio-culture.jpg"
+              alt="AP Technologies Engineering Workspace"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+            <div className="absolute top-4 left-5 right-5 flex justify-between items-center z-10">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#00f0ff] px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-[#00f0ff]/30">
                 AP Studio Culture
               </span>
               <span className="w-2.5 h-2.5 rounded-full bg-[#00f0ff] animate-pulse" />
             </div>
-            <div className="relative z-10 my-6">
-              <h4 className="text-2xl sm:text-4xl font-black font-display text-white uppercase tracking-tight leading-tight">
-                Craft Software <br />
-                <span className="text-accent-gradient">Without Compromise.</span>
+            <div className="absolute bottom-5 left-5 right-5 z-10">
+              <h4 className="text-xl sm:text-3xl font-black font-display text-white uppercase tracking-tight leading-tight">
+                Craft Software <span className="text-accent-gradient">Without Compromise.</span>
               </h4>
+              <div className="flex flex-wrap gap-2 text-[10px] font-mono text-white/80 mt-3">
+                <span className="px-3 py-1 rounded-full bg-black/70 border border-white/15">Remote &amp; Hybrid</span>
+                <span className="px-3 py-1 rounded-full bg-black/70 border border-white/15">₹30,000 – ₹40,000/mo</span>
+              </div>
             </div>
-            <div className="relative z-10 flex flex-wrap gap-2 text-[10px] font-mono text-white/60">
-              <span className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10">Remote &amp; Hybrid</span>
-              <span className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10">₹30,000 – ₹40,000/mo</span>
-            </div>
-          </div>
+          </motion.div>
 
-          {/* Right Editorial Block */}
-          <div ref={careersTextRef} className="w-full lg:flex-1 space-y-5">
+          {/* Right Scroll-Revealed Editorial Block */}
+          <motion.div
+            style={{ y: careersTextY, opacity: careersTextOpacity }}
+            className="w-full lg:flex-1 space-y-5 will-change-transform"
+          >
             <span className="text-[#00f0ff] text-[10px] tracking-[0.25em] font-display font-bold uppercase block">
               Careers
             </span>
@@ -1059,12 +1104,12 @@ export default function HomePage() {
                 </span>
               </Link>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* ============================================================ */}
-      {/* 7. AP TECHNOLOGIES NEWS & ENGINEERING CAROUSEL (Auto-Advance)*/}
+      {/* 8. AP TECHNOLOGIES NEWS & ENGINEERING CAROUSEL (Auto-Advance)*/}
       {/* ============================================================ */}
       <section className="border-t border-white/5 bg-[#030408] py-20 relative z-10">
         <div className="max-w-7xl mx-auto px-5 sm:px-6">
@@ -1110,7 +1155,6 @@ export default function HomePage() {
               </motion.div>
             </AnimatePresence>
 
-            {/* Accenture-style Utility Controls: Play/Pause Bottom-Left, Square Arrows Bottom-Right */}
             <div className="mt-8 pt-5 border-t border-white/8 flex items-center justify-between">
               <button
                 type="button"
@@ -1145,7 +1189,7 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 8. INTERACTIVE TECH MATRIX (Vengeance UI HighlightGrid)      */}
+      {/* 9. INTERACTIVE TECH MATRIX (Vengeance UI HighlightGrid)      */}
       {/* ============================================================ */}
       <section className="max-w-7xl mx-auto px-5 sm:px-6 py-20 relative z-10 border-t border-white/5">
         <div className="text-center max-w-2xl mx-auto mb-12">
@@ -1165,7 +1209,6 @@ export default function HomePage() {
           />
         </div>
 
-        {/* Mobile Tap & Auto-Gliding Highlight Tech Matrix */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 md:hidden">
           {HIGHLIGHT_TECH_ROWS.flat().map((tech, i) => {
             const isActive = mobileTechIdx === i;
@@ -1193,7 +1236,7 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 9. PRICING PREVIEW (INR ₹ + BorderBeam on Popular Tier)      */}
+      {/* 10. PRICING PREVIEW (INR ₹ + BorderBeam on Popular Tier)     */}
       {/* ============================================================ */}
       <section className="bg-[#030408] border-t border-white/5 py-20 sm:py-24 relative z-10">
         <div className="max-w-7xl mx-auto px-5 sm:px-6">
@@ -1280,7 +1323,7 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 10. CLIENT ENDORSEMENTS / ZERO FAKE REVIEWS                  */}
+      {/* 11. CLIENT ENDORSEMENTS (Zero Fake Reviews)                  */}
       {/* ============================================================ */}
       {testimonials.length > 0 && (
         <section className="max-w-5xl mx-auto px-5 sm:px-6 py-16 relative z-10 border-t border-white/5">
@@ -1311,7 +1354,7 @@ export default function HomePage() {
       )}
 
       {/* ============================================================ */}
-      {/* 11. FAQ SECTION (Smooth Framer Motion Accordion)             */}
+      {/* 12. FAQ SECTION (Smooth Framer Motion Accordion)             */}
       {/* ============================================================ */}
       <section className="max-w-4xl mx-auto px-5 sm:px-6 py-20 relative z-10 border-t border-white/5">
         <div className="text-center max-w-2xl mx-auto mb-14">
@@ -1371,7 +1414,7 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 12. FINAL CONVERSION BANNER (TextRoll + BorderBeam)          */}
+      {/* 13. FINAL CONVERSION BANNER (TextRoll + BorderBeam)          */}
       {/* ============================================================ */}
       <section className="max-w-7xl mx-auto px-5 sm:px-6 pb-24 relative z-10">
         <div className="glass rounded-3xl p-8 sm:p-14 border border-white/10 text-center relative overflow-hidden bg-gradient-to-br from-[#080c18] via-[#030408] to-[#06121a]">

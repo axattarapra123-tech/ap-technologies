@@ -25,37 +25,42 @@ const MOCK_PORTFOLIO = [
 ];
 
 function MiniPortfolioPreview({ slug, category }: { slug: string; category: string }) {
-  return (
-    <div className="relative h-36 w-full rounded-2xl border border-white/10 bg-[#070910] overflow-hidden mb-5 p-3 flex flex-col justify-between select-none group-hover:border-[#00f0ff]/35 transition-colors">
-      <div className="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-[#0052ff]/20 blur-xl pointer-events-none" />
-      <div className="flex items-center justify-between border-b border-white/5 pb-2 relative z-10">
-        <div className="flex gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-rose-400/70" />
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400/70" />
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/70" />
-        </div>
-        <span className="text-[8px] font-mono text-white/35 truncate max-w-[140px]">{slug}.app</span>
-        <span className="text-[7px] uppercase font-bold text-[#00f0ff]">{category.split(' ')[0]}</span>
-      </div>
+  const coverMap: Record<string, string> = {
+    'healthcare-platform': '/images/case-healthtech.jpg',
+    'medical-reminder-system': '/images/case-healthtech.jpg',
+    'saas-crm': '/images/case-healthtech.jpg',
+    'finance-dashboard': '/images/case-healthtech.jpg',
+    'real-estate-platform': '/images/case-proptech.jpg',
+    'architecture-studio': '/images/case-proptech.jpg',
+    'construction-company': '/images/case-proptech.jpg',
+    'travel-website': '/images/studio-culture.jpg',
+    'photography-portfolio': '/images/studio-culture.jpg',
+    'law-firm-website': '/images/studio-culture.jpg',
+    'gym-management': '/images/ai-abstract.jpg',
+    'school-portal': '/images/ai-abstract.jpg',
+    'inventory-management': '/images/ai-abstract.jpg',
+    'restaurant-website': '/images/studio-culture.jpg',
+    'fashion-brand': '/images/case-proptech.jpg',
+  };
+  const imgSrc = coverMap[slug] || '/images/case-healthtech.jpg';
 
-      <div className="grid grid-cols-3 gap-2 flex-1 pt-2.5 relative z-10">
-        <div className="col-span-2 rounded-lg bg-white/[0.03] border border-white/5 p-2 flex flex-col justify-between">
-          <div className="h-2 w-14 rounded bg-[#00f0ff]/40" />
-          <div className="flex items-end gap-1 h-10">
-            {[45, 70, 55, 90, 65, 85].map((h, i) => (
-              <div
-                key={i}
-                style={{ height: `${h}%` }}
-                className="flex-1 rounded-t bg-gradient-to-t from-[#0052ff]/50 to-[#00f0ff]/75"
-              />
-            ))}
-          </div>
+  return (
+    <div className="relative h-40 w-full rounded-2xl border border-white/10 bg-[#070910] overflow-hidden mb-5 select-none group-hover:border-[#00f0ff]/35 transition-colors">
+      <img
+        src={imgSrc}
+        alt={slug}
+        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+      <div className="absolute top-2.5 left-3 right-3 flex items-center justify-between">
+        <div className="flex gap-1 bg-black/60 backdrop-blur-md px-2 py-1 rounded-full border border-white/10">
+          <span className="w-1.5 h-1.5 rounded-full bg-rose-400/80" />
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-400/80" />
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80" />
         </div>
-        <div className="rounded-lg bg-white/[0.03] border border-white/5 p-2 flex flex-col justify-between">
-          <div className="h-2 w-full rounded bg-white/15" />
-          <div className="h-5 rounded bg-[#0052ff]/25 border border-[#00f0ff]/20" />
-          <div className="h-2 w-2/3 rounded bg-white/10" />
-        </div>
+        <span className="text-[8px] uppercase font-bold text-[#00f0ff] bg-black/70 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-[#00f0ff]/25">
+          {category.split(' ')[0]}
+        </span>
       </div>
     </div>
   );
